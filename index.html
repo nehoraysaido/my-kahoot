@@ -189,6 +189,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .foot{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
 </style>
 <section id="sHost" class="stage hide"></section>
+<button id="mBtn" class="hide" aria-label="השתקת מוזיקה" style="position:fixed;bottom:14px;left:14px;z-index:40;width:52px;height:52px;padding:0;border-radius:50%;font-size:24px;background:#2b3f6b;color:#fff">🔊</button>
 
 <!-- ========== PLAYER ========== -->
 <style>
@@ -230,7 +231,7 @@ const COL=['var(--a0)','var(--a1)','var(--a2)','var(--a3)'];
 const LET=['א','ב','ג','ד'];
 const PREFIX='hidonia-v1-';
 const screens=['sHome','sList','sEdit','sHost','sPlay'];
-function show(id){screens.forEach(s=>$('#'+s).classList.toggle('hide',s!==id));window.scrollTo(0,0)}
+function show(id){screens.forEach(s=>$('#'+s).classList.toggle('hide',s!==id));window.scrollTo(0,0);const b=$('#mBtn');if(b)b.classList.toggle('hide',id!=='sHost');if(id!=='sHost'&&typeof mPlay==='function')mPlay(null)}
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
   set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
 
@@ -359,6 +360,61 @@ function pack(z){
   return{title:z.title,questions:qs,bad};
 }
 
+
+/* ================= MUSIC (original, generated with Web Audio) ================= */
+const M={ctx:null,master:null,mode:null,step:0,next:0,timer:null,noise:null,
+  muted:(()=>{try{return localStorage.getItem('hidonia.mute')==='1'}catch(e){return false}})()};
+function mInit(){
+  if(M.ctx)return true;
+  try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;M.ctx=new C()}catch(e){return false}
+  const comp=M.ctx.createDynamicsCompressor();comp.connect(M.ctx.destination);
+  M.master=M.ctx.createGain();M.master.gain.value=M.muted?0:.55;M.master.connect(comp);
+  const len=M.ctx.sampleRate*.3,buf=M.ctx.createBuffer(1,len,M.ctx.sampleRate),d=buf.getChannelData(0);
+  for(let i=0;i<len;i++)d[i]=Math.random()*2-1;M.noise=buf;return true;
+}
+document.addEventListener('pointerdown',()=>{if(mInit()&&M.ctx.state==='suspended')M.ctx.resume().catch(()=>{})},true);
+const hz=m=>440*2**((m-69)/12);
+function tone(m,t,dur,type,vol,dest){const o=M.ctx.createOscillator(),g=M.ctx.createGain();o.type=type;o.frequency.value=hz(m);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(g);g.connect(dest||M.master);o.start(t);o.stop(t+dur+.05)}
+function hat(t,vol){const n=M.ctx.createBufferSource(),f=M.ctx.createBiquadFilter(),g=M.ctx.createGain();n.buffer=M.noise;f.type='highpass';f.frequency.value=7000;
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+.05);n.connect(f);f.connect(g);g.connect(M.master);n.start(t);n.stop(t+.06)}
+function kick(t,vol){const o=M.ctx.createOscillator(),g=M.ctx.createGain();o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(45,t+.12);
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+.18);o.connect(g);g.connect(M.master);o.start(t);o.stop(t+.2)}
+const SONGS={
+  lobby:{bpm:104,chords:[[60,64,67],[57,60,64],[53,57,60],[55,59,62]],
+    play(st,t,s16){const c=this.chords[Math.floor(st/16)%4],i=st%16;
+      if(i%8===0)tone(c[0]-24,t,s16*7,'triangle',.22);
+      if(i%2===0)tone(c[(i/2)%3]+12,t,s16*1.8,'triangle',.07);
+      if(i===6||i===14)tone(c[2]+24,t,s16*1.5,'sine',.05);
+      if(i%4===2)hat(t,.03)}},
+  q:{bpm:136,chords:[[57,60,64],[53,57,60],[48,52,55],[55,59,62]],
+    play(st,t,s16){const c=this.chords[Math.floor(st/16)%4],i=st%16;
+      if(i%2===0)tone(c[0]-24+(i%4===2?12:0),t,s16*1.6,'square',.05);
+      tone(c[i%3]+12+(i>=8?12:0),t,s16*.9,'triangle',.06);
+      if(i%4===0)kick(t,.5);
+      hat(t,i%2?.02:.04)}}
+};
+function mTick(){
+  if(!M.ctx||!M.mode)return;const S=SONGS[M.mode],s16=60/S.bpm/4;
+  while(M.next<M.ctx.currentTime+.15){S.play(M.step,M.next,s16);M.step++;M.next+=s16}
+}
+function mPlay(mode){
+  if(M.mode===mode)return;M.mode=mode;clearInterval(M.timer);
+  if(!mode||!mInit())return;M.step=0;M.next=M.ctx.currentTime+.08;M.timer=setInterval(mTick,30);
+}
+function mSfx(kind){
+  if(!mInit())return;const t=M.ctx.currentTime+.02;
+  if(kind==='tick'){tone(96,t,.06,'square',.08);return}
+  if(kind==='reveal'){[72,76,79,84].forEach((m,i)=>tone(m,t+i*.07,.5,'triangle',.12));tone(48,t,.6,'sine',.25);return}
+  if(kind==='roll'){for(let i=0;i<14;i++)hat(t+i*.05,.02+i*.004);return}
+  if(kind==='fanfare'){const mel=[[67,0,.18],[72,.2,.18],[76,.4,.18],[79,.6,.5],[76,1.15,.18],[79,1.35,.9]];
+    mel.forEach(([m,d,l])=>{tone(m,t+d,l+.2,'square',.07);tone(m-12,t+d,l+.2,'triangle',.1)});
+    [[48,0],[55,.6],[48,1.35]].forEach(([m,d])=>tone(m,t+d,.8,'triangle',.25));kick(t,.5);kick(t+.6,.5);kick(t+1.35,.6)}
+}
+function mMute(v){M.muted=v;try{localStorage.setItem('hidonia.mute',v?'1':'0')}catch(e){}
+  if(M.master)M.master.gain.value=v?0:.55;const b=$('#mBtn');if(b){b.textContent=v?'🔇':'🔊';b.setAttribute('aria-label',v?'הפעלת מוזיקה':'השתקת מוזיקה')}}
+
 /* ================= HOST ================= */
 let H=null;
 const HS=$('#sHost');
@@ -415,6 +471,7 @@ function offlineSetup(){
   renderOffline();
 }
 function renderOffline(){
+  mPlay('lobby');
   const names=[...H.players.keys()];
   HS.innerHTML=`<div class="hbar"><span class="logo">${esc(H.quiz.title)}</span><span class="sp"></span><span class="mut">מצב גיבוי – מסך אחד</span></div>
    <div style="max-width:720px;width:100%;margin:24px auto 0">
@@ -431,7 +488,7 @@ function renderOffline(){
 }
 function saveNames(){try{localStorage.setItem('hidonia.names',JSON.stringify([...H.players.keys()]))}catch(e){}}
 function revealOffline(){
-  clearInterval(H.timer);H.phase='reveal';
+  clearInterval(H.timer);H.phase='reveal';mPlay(null);mSfx('reveal');
   const q=H.quiz.questions[H.qi];
   document.querySelectorAll('.grid4 div').forEach((d,k)=>{d.classList.toggle('dim',!q.c.includes(k));d.querySelector('em').textContent=q.c.includes(k)?'✓':''});
   const sel=new Map();
@@ -485,6 +542,7 @@ function finalMsg(p){const r=ranked();return{t:'final',rank:r.indexOf(p)+1,n:r.l
 
 function renderHost(){
   if(!H)return;
+  mPlay('lobby');
   if(H.offline){renderOffline();return}
   if(H.phase==='lobby'){
     const url=location.origin+location.pathname+'?join='+H.code;
@@ -505,7 +563,7 @@ function renderHost(){
   }
 }
 async function quitHost(){if(!(await ask('לסיים את המשחק?','סיום')))return;endHost();renderList();show('sList')}
-function endHost(){if(!H)return;clearInterval(H.timer);bcast({t:'bye'});try{H.peer.destroy()}catch(e){}H=null}
+function endHost(){mPlay(null);if(!H)return;clearInterval(H.timer);bcast({t:'bye'});try{H.peer.destroy()}catch(e){}H=null}
 
 function nextQ(){
   H.qi++;
@@ -519,11 +577,12 @@ function nextQ(){
      ${H.offline?'<div></div>':'<div class="cnt"><b id="ac">0</b>ענו</div>'}</div>
    <div class="grid4">${q.a.map((t,k)=>`<div style="background:${COL[q.col[k]]}"><i>${LET[q.col[k]]}</i><span>${esc(t)}</span><em></em></div>`).join('')}</div>`;
   $('#hSkip').onclick=reveal;
-  bcast(qMsg());
+  bcast(qMsg());mPlay('q');let lastSec=q.time;
   clearInterval(H.timer);
   H.timer=setInterval(()=>{
     const left=q.time-(Date.now()-H.qStart)/1000;const t=$('#tm');if(!t)return;
-    t.style.setProperty('--p',Math.max(0,left/q.time*100)+'%');t.firstElementChild.textContent=Math.max(0,Math.ceil(left));
+    const sec=Math.max(0,Math.ceil(left));t.style.setProperty('--p',Math.max(0,left/q.time*100)+'%');t.firstElementChild.textContent=sec;
+    if(sec!==lastSec){lastSec=sec;if(sec>0&&sec<=5)mSfx('tick')}
     if(left<=0)reveal();
   },200);
 }
@@ -531,7 +590,7 @@ function updCount(){const a=$('#ac');if(a)a.textContent=H.answers.size}
 function reveal(){
   if(!H||H.phase!=='q')return;
   if(H.offline){revealOffline();return}
-  clearInterval(H.timer);H.phase='reveal';
+  clearInterval(H.timer);H.phase='reveal';mPlay(null);mSfx('reveal');
   const q=H.quiz.questions[H.qi],counts=q.a.map(()=>0);
   snapRanks();
   for(const p of H.players.values()){
@@ -550,7 +609,7 @@ function reveal(){
   $('#hSkip').onclick=H.qi+1<H.quiz.questions.length?showBoard:finish;
 }
 function showBoard(){
-  H.phase='board';const r=ranked();
+  H.phase='board';const r=ranked();mSfx('roll');setTimeout(()=>{if(H&&H.phase==='board')mPlay('lobby')},1000);
   HS.innerHTML=`<div class="hbar"><span class="mut">אחרי שאלה ${H.qi+1} מתוך ${H.quiz.questions.length}</span><span class="sp"></span><button class="pri" id="hNext">השאלה הבאה ▶</button></div>
    <h2 style="text-align:center;margin-top:20px">טבלת המובילים</h2>
    <div class="board" id="bd">${r.map((p,i)=>{
@@ -567,7 +626,7 @@ function showBoard(){
     d.querySelector('b').textContent=d.dataset.sc;d.querySelector('span').textContent=i+1})},900);
 }
 function finish(){
-  clearInterval(H.timer);H.phase='final';const r=ranked();
+  clearInterval(H.timer);H.phase='final';const r=ranked();mPlay(null);mSfx('fanfare');setTimeout(()=>{if(H&&H.phase==='final')mPlay('lobby')},3500);
   for(const p of H.players.values())send(p,finalMsg(p));
   const top=[r[1],r[0],r[2]],h=[150,210,110],medal=['🥈','🥇','🥉'],bg=['#cfd8e6','var(--gold)','#e0a36b'];
   HS.innerHTML=`<h1 style="text-align:center;margin-top:10px">🏆 ${esc(H.quiz.title)}</h1>
@@ -657,6 +716,7 @@ function onPlayerMsg(m){
 }
 
 /* ---------------- boot ---------------- */
+$('#mBtn').onclick=()=>mMute(!M.muted);mMute(M.muted);
 $('#goJoin').onclick=()=>joinForm('');
 $('#goNew').onclick=()=>{quizzes.push({id:uid(),title:'חידון חדש',questions:[{q:'',a:['','','',''],c:[0],time:20}]});save();openEdit(quizzes.length-1)};
 $('#goHost').onclick=()=>{renderList();show('sList')};
