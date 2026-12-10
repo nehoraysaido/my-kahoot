@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yalla Quiz – סיכום העבודה (10.12.2026)</title>
+<style>
+:root{--o:#ff6b1a;--ink:#14213d;--mut:#56607a;--line:#e3e7f0;--bg:#f6f7fb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Rubik,Arial,system-ui,sans-serif}
+main{max-width:820px;margin:0 auto;padding:32px 20px 60px}
+header{display:flex;align-items:center;gap:16px;margin-bottom:8px}
+header svg{width:84px;flex:none}
+h1{font-size:30px;margin:0;line-height:1.2}
+.sub{color:var(--mut);margin:0 0 28px}
+h2{font-size:22px;margin:36px 0 12px;padding-bottom:6px;border-bottom:3px solid var(--o)}
+h3{font-size:18px;margin:22px 0 6px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:12px 0}
+.ok{color:#2e7d16;font-weight:700}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+ol.steps>li{counter-increment:s;position:relative;padding:14px 58px 14px 18px;background:#fff;border:1px solid var(--line);border-radius:14px;margin:10px 0}
+ol.steps>li::before{content:counter(s);position:absolute;right:14px;top:12px;width:32px;height:32px;border-radius:50%;background:var(--o);color:#fff;font-weight:700;display:grid;place-items:center}
+b.btn{display:inline-block;background:#eef1f8;border:1px solid #d6dcea;border-radius:8px;padding:0 8px;font-weight:600}
+code{direction:ltr;unicode-bidi:embed;background:#eef1f8;border-radius:6px;padding:1px 6px;font-size:15px;overflow-wrap:anywhere}
+a{overflow-wrap:anywhere}
+a{color:#1565c0}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+td,th{padding:10px 14px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th{background:#eef1f8;font-weight:700}
+tr:last-child td{border-bottom:0}
+.warn{background:#fff6e0;border-color:#ffd27a}
+.note{color:var(--mut);font-size:15px}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <svg viewBox="0 0 160 120" aria-hidden="true"><path d="M40 86 L30 112 L66 88 Z" fill="#ff6b1a"/><rect x="6" y="10" width="148" height="82" rx="28" fill="#ff6b1a"/><text x="80" y="64" text-anchor="middle" font-family="Rubik, Arial, sans-serif" font-weight="800" font-size="40" fill="#fff" direction="ltr">Yalla!</text></svg>
+  <div><h1>Yalla Quiz – סיכום העבודה</h1></div>
+</header>
+<p class="sub">10 בדצמבר 2026 · שלב 2 (תשתית): סעיף 1 הושלם, סעיף 2 מוכן ומחכה להפעלת ההתחברות</p>
+
+<h2>המצב בקצרה</h2>
+<div class="card">
+  <p style="margin:0">האפליקציה כבר באוויר בכתובת <a href="https://yalla-quiz-b4d1e.web.app">yalla-quiz-b4d1e.web.app</a>, והקוד שמור במאגר פרטי ב-GitHub.
+  כל שינוי שנכנס למאגר עולה לאתר לבד.
+  התחברות המנחים והשמירה בענן כתובות ונבדקו, והן מחכות בהצעת שינוי. נשאר רק להפעיל את ההתחברות עם Google בפרויקט (המדריך למטה), ואז למזג.</p>
+</div>
+
+<h2>מה עשינו</h2>
+
+<h3>1. כלים שהותקנו במחשב</h3>
+<table>
+  <tr><th>כלי</th><th>בשביל מה</th><th>איפה</th></tr>
+  <tr><td>Git</td><td>שמירת גרסאות של הקוד</td><td>התקנה רגילה</td></tr>
+  <tr><td>GitHub CLI</td><td>עבודה מול GitHub</td><td>התקנה רגילה</td></tr>
+  <tr><td>Node.js 24</td><td>מריץ את הכלים של Firebase</td><td><code>C:\Users\nehor\tools\node</code> (גרסה ניידת, כי ההתקנה הרגילה נכשלה במחשב הזה)</td></tr>
+  <tr><td>Firebase CLI</td><td>פרסום האתר וניהול הפרויקט</td><td>מותקן דרך Node</td></tr>
+  <tr><td>Java 21</td><td>מריץ את סביבת הבדיקה המקומית</td><td><code>C:\Users\nehor\tools\jdk</code> (גרסה ניידת)</td></tr>
+</table>
+
+<h3>2. תיקיית הפרויקט</h3>
+<div class="card">
+  <code>C:\Users\nehor\OneDrive\מסמכים\Nehoray-site\yalla-quiz</code>
+  <ul>
+    <li><code>public/index.html</code> – האפליקציה עצמה (הועברה מתיקיית ההורדות; המקור שם לא נמחק).</li>
+    <li><code>CLAUDE.md</code> – הוראות הפרויקט. עודכנו עם כל מה שנעשה, כדי שבפעם הבאה נדע איפה הכול.</li>
+    <li><code>firebase.json</code>, <code>.firebaserc</code> – ההגדרות של Firebase.</li>
+    <li><code>firestore.rules</code> – כללי האבטחה של מסד הנתונים.</li>
+    <li><code>scripts/emulators.ps1</code> – מפעיל סביבת בדיקה מקומית בפקודה אחת.</li>
+    <li><code>.claude/skills</code> – תוספי ה-AI הרשמיים של Firebase, בשביל Claude.</li>
+  </ul>
+</div>
+
+<h3>3. חשבונות וחיבורים</h3>
+<table>
+  <tr><th>מה</th><th>פרטים</th></tr>
+  <tr><td>GitHub</td><td>מחובר כ-<code>nehoraysaido</code>. מאגר חדש ופרטי: <a href="https://github.com/nehoraysaido/yalla-quiz">nehoraysaido/yalla-quiz</a>. המאגר הישן <code>my-kahoot</code> לא שונה, והקישור הישן ממשיך לעבוד.</td></tr>
+  <tr><td>Firebase</td><td>פרויקט <code>yalla-quiz-b4d1e</code>. <a href="https://console.firebase.google.com/project/yalla-quiz-b4d1e/overview">פתיחת המסוף</a></td></tr>
+</table>
+
+<h3>4. מה עובד היום באתר החי</h3>
+<ul>
+  <li><span class="ok">✓</span> האתר מתארח ב-Firebase Hosting: <a href="https://yalla-quiz-b4d1e.web.app">yalla-quiz-b4d1e.web.app</a></li>
+  <li><span class="ok">✓</span> פרסום אוטומטי: כל שינוי שנכנס לענף <code>main</code> ב-GitHub עולה לאתר לבד (GitHub Actions). המפתח של הפרסום שמור רק ב-GitHub Secrets.</li>
+  <li><span class="ok">✓</span> כל הצעת שינוי (PR) מקבלת קישור תצוגה מקדימה משלה.</li>
+  <li><span class="ok">✓</span> מסד נתונים (Firestore) בשרת בתל אביב, עם כללי אבטחה פעילים.</li>
+</ul>
+
+<h3>5. מה מחכה בהצעת השינוי (עוד לא באתר)</h3>
+<div class="card">
+  <p style="margin-top:0"><a href="https://github.com/nehoraysaido/yalla-quiz/pull/1">הצעת שינוי מספר 1 – חשבונות מנחים</a></p>
+  <ul>
+    <li>כפתור <b class="btn">התחברות עם Google</b> במסך "החידונים שלי".</li>
+    <li>חידונים של מנחה מחובר נשמרים בחשבון שלו, וזמינים מכל מחשב.</li>
+    <li>בהתחברות הראשונה מוצע להעביר לחשבון את החידונים ששמורים בדפדפן.</li>
+    <li>בלי התחברות – הכול עובד כמו קודם.</li>
+    <li>שחקנים לא צריכים חשבון.</li>
+    <li>לא נשמרים שם או מייל של המנחה – רק החידונים וסוג המסלול ("חינם").</li>
+  </ul>
+  <p class="note" style="margin-bottom:0">נבדק בסביבת בדיקה עם חשבון מזויף: התחברות, ייבוא, עריכה, שמירה אחרי רענון, שכפול, מחיקה, התנתקות, משחק, וחסימת ניסיונות רמאות. התחברות אמיתית עם Google עוד לא נבדקה, כי היא עוד לא מופעלת.</p>
+</div>
+
+<h2>המדריך שלך: הפעלת התחברות עם Google</h2>
+<p>זה לוקח בערך 2 דקות, ונעשה כולו באתר של Firebase.</p>
+<ol class="steps">
+  <li>פותחים את <a href="https://console.firebase.google.com/project/yalla-quiz-b4d1e/authentication">עמוד ההתחברות (Authentication) של הפרויקט</a>. אם צריך, מתחברים עם חשבון ה-Google של הפרויקט.</li>
+  <li>אם מופיע כפתור <b class="btn">Get started</b> – לוחצים עליו.</li>
+  <li>עוברים ללשונית <b class="btn">Sign-in method</b> (שיטות התחברות).</li>
+  <li>ברשימה לוחצים על <b class="btn">Google</b>.</li>
+  <li>מדליקים את המתג <b class="btn">Enable</b>.</li>
+  <li>בשדה <b>Public-facing name</b> (השם שמשתמשים יראו) כותבים: <code>Yalla Quiz</code></li>
+  <li>בשדה <b>Project support email</b> בוחרים מהרשימה את המייל שיוצג למשתמשים כאיש קשר.</li>
+  <li>לוחצים <b class="btn">Save</b>. בשורה של Google אמור להופיע <span class="ok">Enabled</span>.</li>
+</ol>
+<div class="card warn">
+  <b>אחרי שסיימת</b> – כותבים לי "הפעלתי". אני אמזג את הצעת השינוי, ואז נבדוק יחד התחברות אמיתית באתר.
+  <br>לא צריך לשנות שום דבר אחר במסוף (למשל רשימת הדומיינים המורשים) – הכתובת של האתר כבר מורשית.
+</div>
+
+<h2>מה הלאה</h2>
+<table>
+  <tr><th>שלב</th><th>מה</th><th>מצב</th></tr>
+  <tr><td>2.1</td><td>שלד הפרויקט, אתר, פרסום אוטומטי</td><td><span class="ok">הושלם</span> (חוץ מהדומיין)</td></tr>
+  <tr><td>2.1</td><td>חיבור הדומיין yalla-quiz.co.il</td><td>מחכה שתקנה את הדומיין</td></tr>
+  <tr><td>2.2</td><td>חשבונות מנחים ושמירה בענן</td><td>מוכן, מחכה להפעלת Google</td></tr>
+  <tr><td>2.3</td><td>חדרי משחק בענן במקום החיבור הישיר (PeerJS)</td><td>הבא בתור</td></tr>
+  <tr><td>2.4</td><td>אכיפת מגבלות המסלול החינמי</td><td>בהמשך</td></tr>
+  <tr><td>2.5</td><td>שיתוף חידון בקישור</td><td>בהמשך</td></tr>
+</table>
+<p class="note">מגבלה ידועה: חידון עם הרבה תמונות (בערך 10 ומעלה) עלול לא להישמר בענן. תופיע הודעה, ונפתור את זה בהמשך על ידי שמירת תמונות בנפרד.</p>
+</main>
+</body>
+</html>

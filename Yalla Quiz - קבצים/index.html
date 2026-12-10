@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yalla Quiz</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Cpath d=%22M16 46 L11 62 L30 48 Z%22 fill=%22%23ff6b1a%22/%3E%3Crect x=%222%22 y=%224%22 width=%2260%22 height=%2246%22 rx=%2216%22 fill=%22%23ff6b1a%22/%3E%3Ctext x=%2232%22 y=%2238%22 text-anchor=%22middle%22 font-family=%22Arial,Helvetica,sans-serif%22 font-weight=%22700%22 font-size=%2230%22 fill=%22%23fff%22%3EY%21%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta name="theme-color" content="#10213f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: festive family game-show, loud and friendly
+   IDEA: a TV quiz studio — big host screen, phones as buzzers
+   PICTURE: the live question / the four colored answer pads
+   COLOUR and TYPE: deep ink-blue stage, four bright pads; Rubik
+   LAYOUT: one centered stage per screen, stacks on phones */
+:root{--tile:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22360%22 height=%22360%22 viewBox=%220 0 360 360%22%3E%3Cdefs%3E%3Cg id=%22q%22%3E%3Ccircle r=%2226%22 fill=%22%23ff6b1a%22/%3E%3Ctext y=%2211%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-weight=%22700%22 font-size=%2234%22 fill=%22%23fff%22%3E%3F%3C/text%3E%3C/g%3E%3Cg id=%22bulb%22%3E%3Cpath d=%22M0-30c-15 0-25 11-25 24 0 9 5 15 10 20 3 3 4 6 4 10h22c0-4 1-7 4-10 5-5 10-11 10-20 0-13-10-24-25-24z%22 fill=%22%23ffc83d%22/%3E%3Crect x=%22-10%22 y=%2226%22 width=%2220%22 height=%225%22 rx=%222%22 fill=%22%23c9d3e8%22/%3E%3Crect x=%22-8%22 y=%2233%22 width=%2216%22 height=%225%22 rx=%222%22 fill=%22%23c9d3e8%22/%3E%3Cpath d=%22M-6 6l6-8 6 8%22 fill=%22none%22 stroke=%22%23fff6c8%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3C/g%3E%3Cg id=%22tr%22%3E%3Cpath d=%22M-20-24h40v14c0 14-9 24-20 24s-20-10-20-24z%22 fill=%22%23ffc83d%22/%3E%3Cpath d=%22M-20-18h-9c0 12 6 18 12 18M20-18h9c0 12-6 18-12 18%22 fill=%22none%22 stroke=%22%23ffc83d%22 stroke-width=%224%22/%3E%3Crect x=%22-4%22 y=%2214%22 width=%228%22 height=%2210%22 fill=%22%23e0a83a%22/%3E%3Crect x=%22-14%22 y=%2224%22 width=%2228%22 height=%227%22 rx=%222%22 fill=%22%23e0a83a%22/%3E%3C/g%3E%3Cpath id=%22st%22 d=%22M0-9 2.6-2.6 9 0 2.6 2.6 0 9-2.6 2.6-9 0-2.6-2.6z%22 fill=%22%23ffe9a8%22/%3E%3Cg id=%22chk%22%3E%3Ccircle r=%2218%22 fill=%22%235ea51b%22/%3E%3Cpath d=%22M-8 0l5 6 11-12%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%224%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/g%3E%3C/defs%3E%3Cg opacity=%22.22%22%3E%3Cuse href=%22%23q%22 transform=%22translate%2870 76%29 rotate%28-12%29%22/%3E%3Cuse href=%22%23q%22 transform=%22translate%28292 290%29 rotate%2810%29 scale%28.7%29%22/%3E%3Cuse href=%22%23bulb%22 transform=%22translate%28262 92%29 rotate%2814%29%22/%3E%3Cuse href=%22%23tr%22 transform=%22translate%28178 226%29 scale%281.1%29%22/%3E%3Cuse href=%22%23chk%22 transform=%22translate%2858 262%29%22/%3E%3Cg transform=%22translate%28300 196%29 rotate%28-8%29%22%3E%3Ccircle r=%2216%22 fill=%22%231fa3d9%22/%3E%3Ctext y=%226%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-weight=%22700%22 font-size=%2218%22 fill=%22%23fff%22%3E%21%3C/text%3E%3C/g%3E%3Cuse href=%22%23st%22 x=%22170%22 y=%2240%22/%3E%3Cuse href=%22%23st%22 x=%22330%22 y=%22120%22/%3E%3Cuse href=%22%23st%22 x=%2224%22 y=%22170%22/%3E%3Cuse href=%22%23st%22 x=%22120%22 y=%22330%22/%3E%3Cuse href=%22%23st%22 x=%22210%22 y=%22140%22/%3E%3C/g%3E%3C/svg%3E");--bg:#10213f;--bg2:#183060;--ink:#fff;--mut:#b8c6e6;--card:#fff;--cink:#14213d;
+--a0:#ff6b1a;--a1:#1fa3d9;--a2:#d6337f;--a3:#5ea51b;--gold:#ffc83d}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:radial-gradient(circle at 50% -20%,var(--bg2),var(--bg) 70%) fixed;color:var(--ink);font:17px/1.5 Rubik,system-ui,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0;border-radius:12px;padding:12px 20px;min-height:46px;font-weight:600;background:#fff;color:var(--cink)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button.pri{background:var(--gold);color:#2a1d00}
+button.ghost{background:#2b3f6b;color:#fff}
+button.danger{background:#ffe1e1;color:#a01818}
+button:disabled{opacity:.45;cursor:default}
+input,select,textarea{border:2px solid #d6dcea;border-radius:10px;padding:10px 12px;font-size:16px;width:100%;background:#fff;color:var(--cink)}
+.wrap{max-width:1100px;margin:0 auto;padding:20px max(4vw,14px) 40px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sp{flex:1}
+.hide{display:none!important}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.05;margin:0 0 8px;font-weight:800}
+h2{font-size:clamp(24px,3.5vw,34px);line-height:1.15;margin:0 0 12px;text-wrap:balance}
+.mut{color:var(--mut)}
+.logo{font-weight:800;font-size:22px;letter-spacing:.5px}
+.logo b{color:var(--gold)}
+body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--tile) center/360px 360px repeat}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ========== HOME ========== -->
+<style>
+.home{min-height:100vh;display:grid;place-items:center;text-align:center;padding:24px}
+.pads{display:grid;grid-template-columns:repeat(4,64px);gap:10px;justify-content:center;margin:18px 0 26px}
+.pads span{height:64px;border-radius:16px;display:grid;place-items:center;font-size:30px;font-weight:800;box-shadow:inset 0 -6px rgba(0,0,0,.2)}
+.logo-b{width:min(220px,55vw);height:auto;display:block;margin:0 auto 6px;animation:pop .5s}
+.homebtns{display:grid;gap:12px;max-width:380px;margin:0 auto}
+.homebtns button{font-size:20px;min-height:60px}
+</style>
+<section id="sHome" class="home">
+  <div>
+    <svg class="logo-b" viewBox="0 0 160 120" role="img" aria-label="Yalla!"><path d="M40 86 L30 112 L66 88 Z" fill="#ff6b1a"/><rect x="6" y="10" width="148" height="82" rx="28" fill="#ff6b1a"/><text x="80" y="64" text-anchor="middle" font-family="Rubik, Arial, sans-serif" font-weight="800" font-size="40" fill="#ffffff" direction="ltr" unicode-bidi="embed">Yalla!</text></svg>
+    <h1 dir="ltr">Yalla <span style="color:var(--gold)">Quiz</span></h1>
+    <div style="height:22px"></div>
+    <p id="prevNote" class="hide" style="background:#ffe9a8;color:#3a2a00;border-radius:12px;padding:10px 14px;max-width:440px;margin:0 auto 14px;font-size:15px">זו תצוגה מקדימה בתוך Claude. כאן אפשר ליצור ולערוך חידונים ולשחק במצב גיבוי. משחק עם טלפונים עובד רק מהאתר שלך.</p>
+    <div class="homebtns">
+      <button class="pri" id="goJoin">אני משתתף – הצטרפות למשחק</button>
+      <button class="ghost" id="goNew">יצירת חידון חדש</button>
+      <button class="ghost" id="goHost">אני המנחה – החידונים שלי</button>
+    </div>
+  </div>
+</section>
+
+<!-- ========== EDITOR LIST ========== -->
+<style>
+.top{display:flex;align-items:center;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+.qzlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.qz{background:var(--card);color:var(--cink);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 8px 0 rgba(0,0,0,.18)}
+.qz h3{margin:0;font-size:21px}
+.qz .row button{padding:8px 12px;min-height:44px;font-size:15px;background:#eef1f8}
+.qz .row button.pri{background:var(--gold)}
+.empty{background:rgba(255,255,255,.08);border:2px dashed rgba(255,255,255,.3);border-radius:18px;padding:30px;text-align:center}
+.box{background:var(--card);color:var(--cink);border-radius:18px;padding:18px;margin-top:18px}
+.gen{display:grid;grid-template-columns:2fr 1fr 1.4fr 1fr;gap:10px}
+@media(max-width:700px){.gen{grid-template-columns:1fr 1fr}.gen label:first-child{grid-column:1/-1}}
+.box textarea{min-height:110px;font-size:14px}
+.opts{display:grid;grid-template-columns:1fr 2fr;gap:16px;align-items:start}
+.opt{margin-top:0;position:relative;padding-top:22px}
+.opt h3{margin:0 0 6px;font-size:22px}.opt p{margin:0 0 12px}
+.opt .num{position:absolute;top:-14px;inset-inline-start:18px;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#2a1d00;display:grid;place-items:center;font-weight:800}
+@media(max-width:800px){.opts{grid-template-columns:1fr}}
+.user{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border-radius:999px;padding:4px 4px 4px 14px;font-weight:600}
+.user img{width:34px;height:34px;border-radius:50%}
+.user button{min-height:38px;padding:6px 14px;font-size:15px}
+.cnote{background:rgba(255,255,255,.08);border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:15px}
+.cnote.err{background:#ffe1e1;color:#a01818}
+.gbtn{display:inline-flex;align-items:center;gap:8px}
+.gbtn svg{width:20px;height:20px;flex:none}
+</style>
+<section id="sList" class="wrap hide">
+  <div class="top">
+    <span class="logo" dir="ltr"><b>Yalla Quiz</b></span><span class="sp"></span>
+    <span id="authBox" class="row"></span>
+    <button class="ghost" id="lHome">חזרה</button>
+  </div>
+  <h2>יצירת חידון</h2>
+  <div class="opts">
+    <div class="box opt">
+      <span class="num">1</span>
+      <h3>יצירה עצמית</h3>
+      <p>כותבים בעצמכם את השאלות והתשובות, מסמנים את התשובה הנכונה, ואפשר להוסיף תמונות.</p>
+      <button class="pri" id="lNew">+ יצירת חידון</button>
+    </div>
+    <div class="box opt">
+      <span class="num">2</span>
+      <h3>יצירה בעזרת Claude</h3>
+      <p><b>שלב א׳:</b> ממלאים נושא ולוחצים על הכפתור. הבקשה מועתקת, ומדביקים אותה בצ׳אט עם Claude.</p>
+      <div class="gen">
+        <label>נושא<input id="gTopic" type="text" placeholder="למשל: פרשת וישב, חנוכה"></label>
+        <label>מספר שאלות<select id="gN"><option>5</option><option selected>8</option><option>10</option><option>15</option><option>20</option></select></label>
+        <label>למי החידון<select id="gAge"><option>ילדים קטנים (גילאי 5–8)</option><option selected>כל המשפחה</option><option>ילדים גדולים (גילאי 9–13)</option><option>מבוגרים</option></select></label>
+        <label>רמת קושי<select id="gLvl"><option>קל</option><option selected>בינוני</option><option>קשה</option></select></label>
+      </div>
+      <div class="row" style="margin-top:10px"><button class="pri" id="gBtn">העתקת הבקשה ל-Claude</button><a href="https://claude.ai/new" target="_blank" rel="noopener" style="color:var(--cink);font-weight:600">פתיחת Claude ↗</a></div>
+      <p id="gMsg" style="margin:6px 0 0"></p>
+      <textarea id="gOut" class="hide" readonly style="margin-top:8px;direction:rtl;text-align:right;font-family:inherit"></textarea>
+      <p style="margin-bottom:6px"><b>שלב ב׳:</b> מדביקים כאן את התשובה של Claude.</p>
+      <textarea id="impText" placeholder="מדביקים כאן את מה ש-Claude כתב"></textarea>
+      <div class="row" style="margin-top:10px"><button class="pri" id="impBtn">יצירת החידון</button></div>
+      <p id="impMsg" style="margin-bottom:0"></p>
+    </div>
+  </div>
+  <div class="row" style="margin-top:30px;margin-bottom:12px"><h2 style="margin:0">החידונים שלי</h2><span class="sp"></span><button class="danger" id="lDelAll">מחיקת כל החידונים</button></div>
+  <p id="cloudNote" class="cnote hide"></p>
+  <div id="qzList" class="qzlist"></div>
+</section>
+
+<!-- ========== EDITOR ========== -->
+<style>
+.qed{background:var(--card);color:var(--cink);border-radius:18px;padding:16px;margin-bottom:14px}
+.qed .hd{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.qed .hd b{font-size:18px}
+.qed .hd button{padding:6px 12px;min-height:44px;background:#eef1f8;font-size:15px}
+.seg{display:inline-flex;background:#eef1f8;border-radius:12px;padding:3px}
+.qed .hd .seg button{background:none;min-height:40px}.qed .hd .seg button.on{background:var(--gold);color:#2a1d00}
+.yn label{justify-content:flex-start;font-size:22px;cursor:pointer}
+.ans{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.ans label{display:flex;align-items:center;gap:8px;border-radius:12px;padding:8px 10px;color:#fff;font-weight:600}
+.ans input[type=text]{border:0}
+.ans input[type=checkbox]{width:26px;height:26px;flex:none;accent-color:#fff}
+.imgrow{display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.imgrow img{max-height:80px;border-radius:8px}
+@media(max-width:600px){.ans{grid-template-columns:1fr}}
+</style>
+<section id="sEdit" class="wrap hide">
+  <div class="top">
+    <span class="logo">עריכת חידון</span><span class="sp"></span>
+    <button class="ghost" id="eBack">שמירה וחזרה</button>
+    <button class="pri" id="ePlay">▶ התחלת משחק</button>
+  </div>
+  <label>שם החידון<input id="eTitle" type="text" style="margin:6px 0 14px;font-size:20px;font-weight:600"></label>
+  <div class="row" style="margin-bottom:18px;align-items:flex-end">
+    <label>ערכת נושא<select id="eTheme" style="display:block;width:auto;margin-top:6px"></select></label>
+    <label>מוזיקה<select id="eMusic" style="display:block;width:auto;margin-top:6px"></select></label>
+    <button class="ghost" id="eListen" type="button">▶ האזנה</button>
+  </div>
+  <div id="eQs"></div>
+  <div class="row"><button class="pri" id="eAdd">+ שאלה חדשה</button><button class="pri" id="eAddYn">+ שאלת כן / לא</button></div>
+  <p class="mut">סמן ✓ ליד התשובה הנכונה. מותר לסמן יותר מתשובה נכונה אחת. אפשר למלא 2 עד 4 תשובות. <span id="eSaveNote">השינויים נשמרים אוטומטית בדפדפן הזה.</span></p>
+</section>
+
+<!-- ========== HOST GAME ========== -->
+<style>
+.stage{min-height:100vh;display:flex;flex-direction:column;padding:18px max(3vw,14px) 78px}
+.hbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.code{background:#fff;color:var(--cink);border-radius:16px;padding:10px 18px;text-align:center}
+.code small{display:block;font-size:13px;color:#56607a}
+.code b{font-size:clamp(34px,6vw,60px);letter-spacing:6px;line-height:1}
+.lobby{flex:1;display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:start;margin-top:22px}
+.qrbox{background:#fff;padding:14px;border-radius:16px;width:max-content}
+.qrbox img,.qrbox canvas{display:block}
+.link{font-size:14px;direction:ltr;word-break:break-all;color:var(--mut)}
+.names{display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start}
+.pick button{border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font-size:22px;padding:10px 22px;min-height:52px}
+.pick button.fast{background:var(--gold);color:#2a1d00;box-shadow:0 0 0 3px #fff}
+.pick button.on{background:var(--a3);box-shadow:0 0 0 3px #fff}
+.botbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;color:var(--mut)}
+.botbar button{min-height:40px;padding:6px 14px}
+.grid4 button{border:0;color:#fff;text-align:start;font:inherit;font-size:clamp(18px,2.4vw,28px);font-weight:600;border-radius:14px;padding:18px 20px;display:flex;align-items:center;gap:14px;box-shadow:inset 0 -6px rgba(0,0,0,.2);min-height:76px;transition:opacity .3s}
+.grid4 button:disabled{cursor:default}.grid4 .mine{outline:5px solid #fff;outline-offset:2px}
+.grid4 button i{font-style:normal;width:46px;height:46px;flex:none;border-radius:50%;background:rgba(255,255,255,.25);display:grid;place-items:center;font-weight:800}
+.grid4 button em{font-style:normal;margin-inline-start:auto;font-weight:800}.grid4 button.dim{opacity:.28}
+.solo{max-width:560px;width:100%;margin:28px auto 0;display:grid;gap:18px}
+.solo label{display:grid;gap:6px;font-weight:600}.solo .lbl{font-weight:600;margin-bottom:6px}
+.seg2{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px}
+.seg2 button{background:#2b3f6b;color:#fff;display:grid;gap:2px;font-size:18px}.seg2 button small{font-weight:400;font-size:13px;color:var(--mut)}
+.seg2 button.on{background:var(--gold);color:#2a1d00}.seg2 button.on small{color:#5a4300}
+.names span{background:rgba(255,255,255,.14);border-radius:999px;padding:8px 16px;font-weight:600;font-size:20px;animation:pop .35s}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+@media(max-width:700px){.lobby{grid-template-columns:1fr}}
+.qtext{background:#fff;color:var(--cink);border-radius:18px;padding:18px 22px;font-size:clamp(24px,3.6vw,42px);font-weight:800;line-height:1.2;text-align:center;text-wrap:balance}
+.qmid{flex:1;display:grid;grid-template-columns:120px 1fr 120px;align-items:center;gap:16px;margin:18px 0}
+.qmid img{max-width:100%;max-height:34vh;border-radius:14px;justify-self:center}
+.timer{width:110px;height:110px;border-radius:50%;display:grid;place-items:center;font-size:44px;font-weight:800;background:conic-gradient(var(--gold) var(--p,100%),rgba(255,255,255,.15) 0)}
+.timer span{width:86px;height:86px;border-radius:50%;background:var(--bg);display:grid;place-items:center}
+.cnt{text-align:center;font-size:18px}.cnt b{display:block;font-size:44px;line-height:1}
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid4 div{border-radius:14px;padding:18px 20px;font-size:clamp(18px,2.4vw,28px);font-weight:600;display:flex;align-items:center;gap:14px;box-shadow:inset 0 -6px rgba(0,0,0,.2);transition:opacity .3s}
+.grid4 i{font-style:normal;width:46px;height:46px;flex:none;border-radius:50%;background:rgba(255,255,255,.25);display:grid;place-items:center;font-weight:800}
+.grid4 .dim{opacity:.28}
+.grid4 em{font-style:normal;margin-inline-start:auto;font-weight:800}
+@media(max-width:700px){.qmid{grid-template-columns:1fr 1fr}.qmid img{grid-column:1/-1;order:-1}.grid4{grid-template-columns:1fr}}
+.board{max-width:720px;width:100%;margin:20px auto;display:grid;gap:10px}
+.board div{background:#fff;color:var(--cink);border-radius:14px;padding:14px 18px;display:flex;gap:14px;font-size:22px;font-weight:600;animation:pop .4s both}
+.board div b{margin-inline-start:auto}
+.podium{display:flex;justify-content:center;align-items:flex-end;gap:12px;margin:26px 0 10px}
+.podium div{width:min(28vw,190px);text-align:center;font-weight:800}
+.podium .blk{border-radius:14px 14px 0 0;display:grid;place-items:center;font-size:48px;color:#2a1d00;animation:rise .8s both}
+@keyframes rise{from{transform:scaleY(0);transform-origin:bottom}}
+.podium .nm{font-size:clamp(18px,2.6vw,28px);margin-bottom:6px;overflow-wrap:anywhere}
+.foot{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+</style>
+<section id="sHost" class="stage hide"></section>
+<button id="mBtn" class="hide" aria-label="השתקת מוזיקה" style="position:fixed;bottom:14px;left:14px;z-index:40;width:52px;height:52px;padding:0;border-radius:50%;font-size:24px;background:#2b3f6b;color:#fff">🔊</button>
+
+<!-- ========== PLAYER ========== -->
+<style>
+.pl{min-height:100vh;display:flex;flex-direction:column;padding:16px;max-width:620px;margin:0 auto}
+.pl .center{flex:1;display:grid;place-items:center;text-align:center;align-content:center;gap:14px}
+.pl .form{display:grid;gap:12px;width:100%;max-width:360px}
+.pl .form input{font-size:22px;text-align:center;font-weight:600}
+.pl .form input#jCode{letter-spacing:6px;direction:ltr}
+.phead{display:flex;justify-content:space-between;font-weight:600;color:var(--mut);margin-bottom:10px}
+.pq{font-size:20px;font-weight:600;margin-bottom:12px;text-align:center;text-wrap:balance}
+.pbtns{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pbtns button{color:#fff;font-size:20px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:inset 0 -8px rgba(0,0,0,.22);min-height:120px}
+.pbtns button i{font-style:normal;font-size:38px;font-weight:800}
+.pbtns button:active{transform:translateY(3px)}
+.tbar{height:8px;border-radius:9px;background:rgba(255,255,255,.15);overflow:hidden;margin-bottom:12px}
+.tbar div{height:100%;background:var(--gold);transform-origin:right;animation:shrink linear forwards}
+@keyframes shrink{to{transform:scaleX(0)}}
+.big{font-size:64px;line-height:1}
+.res-ok{background:var(--a3)}.res-no{background:#c7313a}
+.score{background:rgba(0,0,0,.25);border-radius:999px;padding:8px 20px;font-weight:800;font-size:22px}
+</style>
+<section id="sPlay" class="pl hide"></section>
+
+<style>
+.dlg{position:fixed;inset:0;background:rgba(5,12,30,.7);display:grid;place-items:center;padding:16px;z-index:50}
+.dlg>div{background:#fff;color:var(--cink);border-radius:18px;padding:22px;max-width:420px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.dlg p{margin:0 0 18px;font-size:19px;font-weight:600}
+</style>
+<div id="dlg" class="dlg hide" role="dialog" aria-modal="true"><div><p id="dlgMsg"></p>
+  <div class="row"><button class="danger" id="dlgOk">אישור</button><button id="dlgNo" style="background:#eef1f8">ביטול</button></div></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COL=['var(--a0)','var(--a1)','var(--a2)','var(--a3)'];
+const LET=['א','ב','ג','ד'];
+const PREFIX='hidonia-v1-';
+const screens=['sHome','sList','sEdit','sHost','sPlay'];
+function show(id){screens.forEach(s=>$('#'+s).classList.toggle('hide',s!==id));if((id==='sHome'||id==='sList')&&typeof applyTheme==='function')applyTheme('general');window.scrollTo(0,0);const b=$('#mBtn');if(b)b.classList.toggle('hide',id!=='sHost');if(id!=='sHost'&&typeof mPlay==='function')mPlay(null)}
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+
+let quizzes=store.get('hidonia.quizzes',[]).filter(z=>z.id!=='sample');
+store.set('hidonia.quizzes',quizzes);
+/* signed-in host: quizzes live in the cloud (see "cloud" below); otherwise in this browser */
+function save(){if(CL.user){cloudQueue();return}
+  if(!store.set('hidonia.quizzes',quizzes))note('לא הצלחתי לשמור – ייתכן שיש יותר מדי תמונות. נסה תמונות קטנות יותר.')}
+const CL={user:null,synced:new Map(),timer:null,busy:false,again:false,state:''};
+function ask(msg,okText,cancel=true){return new Promise(res=>{
+  $('#dlgMsg').textContent=msg;$('#dlgOk').textContent=okText||'אישור';$('#dlgNo').classList.toggle('hide',!cancel);
+  $('#dlgOk').className=cancel?'danger':'pri';$('#dlg').classList.remove('hide');$('#dlgOk').focus();
+  const done=v=>{$('#dlg').classList.add('hide');$('#dlgOk').onclick=$('#dlgNo').onclick=null;res(v)};
+  $('#dlgOk').onclick=()=>done(true);$('#dlgNo').onclick=()=>done(false)})}
+const note=msg=>ask(msg,'הבנתי',false);
+const uid=()=>Math.random().toString(36).slice(2,10);
+
+/* ---------------- quiz list ---------------- */
+function renderList(){
+  const L=$('#qzList');$('#lDelAll').classList.toggle('hide',!quizzes.length);
+  if(!quizzes.length){L.innerHTML='<div class="empty">עוד אין חידונים. בחרו אחת משתי הדרכים למעלה כדי ליצור את הראשון.</div>';return}
+  L.innerHTML=quizzes.map((z,i)=>`<div class="qz"><h3>${esc(z.title||'ללא שם')}</h3>
+   <div style="color:#56607a">${z.questions.length} שאלות</div>
+   <div class="row"><button class="pri" data-act="play" data-i="${i}">▶ שחק</button><button data-act="solo" data-i="${i}">לבד נגד המחשב</button><button data-act="edit" data-i="${i}">עריכה</button>
+   <button data-act="dup" data-i="${i}">שכפול</button><button data-act="exp" data-i="${i}">ייצוא</button><button data-act="del" data-i="${i}">מחיקה</button></div></div>`).join('');
+}
+$('#qzList').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,z=quizzes[i];
+  if(b.dataset.act==='play')startHost(z);
+  if(b.dataset.act==='solo')startSolo(z);
+  if(b.dataset.act==='edit')openEdit(i);
+  if(b.dataset.act==='dup'){const c=JSON.parse(JSON.stringify(z));c.id=uid();c.title+=' (עותק)';quizzes.splice(i+1,0,c);save();renderList()}
+  if(b.dataset.act==='del')ask('למחוק את "'+z.title+'"?','מחיקה').then(ok=>{if(ok){quizzes.splice(quizzes.indexOf(z),1);save();renderList()}});
+  if(b.dataset.act==='exp'){const blob=new Blob([JSON.stringify(z,null,1)],{type:'application/json'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(z.title||'quiz')+'.json';a.click()}
+});
+function normQuiz(o){
+  if(!o||!Array.isArray(o.questions))throw new Error('חסרה רשימת questions');
+  return{id:uid(),title:String(o.title||'חידון מיובא'),theme:THEMES[o.theme]?o.theme:'general',music:MUSIC[o.music]?o.music:'beat',questions:o.questions.map(q=>{
+    const a=(q.a||q.answers||[]).slice(0,4).map(String);
+    let c=q.c??q.correct??[0];if(!Array.isArray(c))c=[c];
+    c=c.map(Number).filter(n=>n>=0&&n<a.length);
+    if(a.length<2)throw new Error('לכל שאלה צריך לפחות 2 תשובות');
+    return{q:String(q.q||q.question||''),a,c:c.length?c:[0],time:+q.time||20,img:typeof q.img==='string'&&q.img.startsWith('data:image')?q.img:undefined}})}
+}
+function doImport(txt){
+  try{const m=String(txt).match(/\{[\s\S]*\}/);if(!m)throw new Error('לא נמצא JSON בטקסט');const z=normQuiz(JSON.parse(m[0]));quizzes.push(z);save();renderList();$('#impMsg').textContent='✓ החידון "'+z.title+'" נוצר ומופיע ברשימה למטה';$('#impText').value=''}
+  catch(e){$('#impMsg').textContent='שגיאה בייבוא: '+e.message}
+}
+$('#gBtn').onclick=()=>{
+  const t=$('#gTopic').value.trim();if(!t){$('#gMsg').textContent='כתוב קודם נושא לחידון';$('#gTopic').focus();return}
+  const txt=`צור לי חידון בעברית בנושא "${t}".
+קהל: ${$('#gAge').value}. רמת קושי: ${$('#gLvl').value}. מספר שאלות: ${$('#gN').value}.
+לכל שאלה 4 תשובות קצרות (עד 5 מילים לתשובה), ותשובה נכונה אחת. ודא שכל העובדות נכונות, וגוון את מיקום התשובה הנכונה.
+החזר JSON בלבד, בלי שום טקסט לפניו או אחריו, בפורמט הזה:
+{"title":"שם החידון","questions":[{"q":"השאלה","a":["תשובה 1","תשובה 2","תשובה 3","תשובה 4"],"c":[0],"time":20}]}
+"c" הוא המיקום של התשובה הנכונה, כשהספירה מתחילה מ-0.`;
+  const o=$('#gOut');o.value=txt;o.classList.remove('hide');o.style.minHeight='170px';
+  const done=()=>{$('#gMsg').textContent='✓ הבקשה הועתקה. הדבק אותה ב-Claude, ואת התשובה הדבק בשלב ב׳.'};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,()=>{o.select();$('#gMsg').textContent='סמן את הטקסט והעתק אותו ידנית.'});
+  else{o.select();try{document.execCommand('copy');done()}catch(e){}}
+};
+$('#impBtn').onclick=()=>doImport($('#impText').value);
+$('#lNew').onclick=()=>{quizzes.push({id:uid(),title:'חידון חדש',questions:[{q:'',a:['','','',''],c:[0],time:20}]});save();openEdit(quizzes.length-1)};
+$('#lDelAll').onclick=()=>{if(!quizzes.length)return;ask('למחוק את כל '+quizzes.length+' החידונים? אי אפשר לשחזר אותם.','מחיקת הכול').then(ok=>{if(ok){quizzes=[];save();renderList()}})};
+$('#lHome').onclick=()=>show('sHome');
+
+/* ---------------- themes ---------------- */
+const THEMES={"general": {"name": "כללי", "bg": "#10213f", "bg2": "#183060", "tile": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22360%22 height=%22360%22 viewBox=%220 0 360 360%22%3E%3Cdefs%3E%3Cg id=%22q%22%3E%3Ccircle r=%2226%22 fill=%22%23ff6b1a%22/%3E%3Ctext y=%2211%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-weight=%22700%22 font-size=%2234%22 fill=%22%23fff%22%3E%3F%3C/text%3E%3C/g%3E%3Cg id=%22bulb%22%3E%3Cpath d=%22M0-30c-15 0-25 11-25 24 0 9 5 15 10 20 3 3 4 6 4 10h22c0-4 1-7 4-10 5-5 10-11 10-20 0-13-10-24-25-24z%22 fill=%22%23ffc83d%22/%3E%3Crect x=%22-10%22 y=%2226%22 width=%2220%22 height=%225%22 rx=%222%22 fill=%22%23c9d3e8%22/%3E%3Crect x=%22-8%22 y=%2233%22 width=%2216%22 height=%225%22 rx=%222%22 fill=%22%23c9d3e8%22/%3E%3Cpath d=%22M-6 6l6-8 6 8%22 fill=%22none%22 stroke=%22%23fff6c8%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3C/g%3E%3Cg id=%22tr%22%3E%3Cpath d=%22M-20-24h40v14c0 14-9 24-20 24s-20-10-20-24z%22 fill=%22%23ffc83d%22/%3E%3Cpath d=%22M-20-18h-9c0 12 6 18 12 18M20-18h9c0 12-6 18-12 18%22 fill=%22none%22 stroke=%22%23ffc83d%22 stroke-width=%224%22/%3E%3Crect x=%22-4%22 y=%2214%22 width=%228%22 height=%2210%22 fill=%22%23e0a83a%22/%3E%3Crect x=%22-14%22 y=%2224%22 width=%2228%22 height=%227%22 rx=%222%22 fill=%22%23e0a83a%22/%3E%3C/g%3E%3Cpath id=%22st%22 d=%22M0-9 2.6-2.6 9 0 2.6 2.6 0 9-2.6 2.6-9 0-2.6-2.6z%22 fill=%22%23ffe9a8%22/%3E%3Cg id=%22chk%22%3E%3Ccircle r=%2218%22 fill=%22%235ea51b%22/%3E%3Cpath d=%22M-8 0l5 6 11-12%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%224%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/g%3E%3C/defs%3E%3Cg opacity=%22.22%22%3E%3Cuse href=%22%23q%22 transform=%22translate%2870 76%29 rotate%28-12%29%22/%3E%3Cuse href=%22%23q%22 transform=%22translate%28292 290%29 rotate%2810%29 scale%28.7%29%22/%3E%3Cuse href=%22%23bulb%22 transform=%22translate%28262 92%29 rotate%2814%29%22/%3E%3Cuse href=%22%23tr%22 transform=%22translate%28178 226%29 scale%281.1%29%22/%3E%3Cuse href=%22%23chk%22 transform=%22translate%2858 262%29%22/%3E%3Cg transform=%22translate%28300 196%29 rotate%28-8%29%22%3E%3Ccircle r=%2216%22 fill=%22%231fa3d9%22/%3E%3Ctext y=%226%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-weight=%22700%22 font-size=%2218%22 fill=%22%23fff%22%3E%21%3C/text%3E%3C/g%3E%3Cuse href=%22%23st%22 x=%22170%22 y=%2240%22/%3E%3Cuse href=%22%23st%22 x=%22330%22 y=%22120%22/%3E%3Cuse href=%22%23st%22 x=%2224%22 y=%22170%22/%3E%3Cuse href=%22%23st%22 x=%22120%22 y=%22330%22/%3E%3Cuse href=%22%23st%22 x=%22210%22 y=%22140%22/%3E%3C/g%3E%3C/svg%3E"}, "hanukkah": {"name": "חנוכה", "bg": "#10213f", "bg2": "#1b3566", "tile": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22360%22 height=%22360%22 viewBox=%220 0 360 360%22%3E%3Cdefs%3E%3Cg id=%22sf%22%3E%3Cellipse rx=%2234%22 ry=%2225%22 fill=%22%23c8823a%22/%3E%3Cellipse cy=%225%22 rx=%2234%22 ry=%2220%22 fill=%22%23a9662a%22/%3E%3Cellipse cy=%22-7%22 rx=%2229%22 ry=%2214%22 fill=%22%23fff4e2%22/%3E%3Ccircle cx=%22-14%22 cy=%22-9%22 r=%221.6%22 fill=%22%23e9d9bd%22/%3E%3Ccircle cx=%2212%22 cy=%22-4%22 r=%221.6%22 fill=%22%23e9d9bd%22/%3E%3Ccircle cx=%2218%22 cy=%22-12%22 r=%221.4%22 fill=%22%23e9d9bd%22/%3E%3Cellipse cy=%22-10%22 rx=%228%22 ry=%225%22 fill=%22%23d8233a%22/%3E%3Cellipse cx=%22-2%22 cy=%22-12%22 rx=%223%22 ry=%221.5%22 fill=%22%23ff8a96%22/%3E%3C/g%3E%3Cg id=%22dr%22%3E%3Crect x=%22-4%22 y=%22-54%22 width=%228%22 height=%2220%22 rx=%223%22 fill=%22%23ffc83d%22/%3E%3Cpath d=%22M-24-36h48v40L0 40-24 4z%22 fill=%22%232f6fdc%22/%3E%3Cpath d=%22M8-36h16v40L0 40l8-36z%22 fill=%22%231c4fa8%22/%3E%3Crect x=%22-24%22 y=%22-38%22 width=%2248%22 height=%226%22 rx=%222%22 fill=%22%235b8ff0%22/%3E%3C/g%3E%3Cg id=%22fl%22%3E%3Cpath d=%22M0-12C5-5 5 0 0 2-5 0-5-5 0-12z%22 fill=%22%23ffc83d%22/%3E%3Cpath d=%22M0-6C2-3 2 0 0 1-2 0-2-3 0-6z%22 fill=%22%23fff6c8%22/%3E%3C/g%3E%3Cpath id=%22st%22 d=%22M0-7 2-2 7 0 2 2 0 7-2 2-7 0-2-2z%22 fill=%22%23ffe9a8%22/%3E%3C/defs%3E%3Cg opacity=%22.2%22%3E%3Cuse href=%22%23sf%22 transform=%22translate%2870 76%29 rotate%28-12%29%22/%3E%3Cuse href=%22%23sf%22 transform=%22translate%28296 292%29 rotate%2814%29 scale%28.75%29%22/%3E%3Cg transform=%22translate%28262 92%29 rotate%2818%29%22%3E%3Cuse href=%22%23dr%22/%3E%3Ctext y=%22-4%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-weight=%22700%22 font-size=%2222%22 fill=%22%23fff%22%3E%D7%A0%3C/text%3E%3C/g%3E%3Cg transform=%22translate%2858 262%29 rotate%28-20%29 scale%28.8%29%22%3E%3Cuse href=%22%23dr%22/%3E%3Ctext y=%22-4%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-weight=%22700%22 font-size=%2222%22 fill=%22%23fff%22%3E%D7%92%3C/text%3E%3C/g%3E%3Cg transform=%22translate%28176 222%29%22 fill=%22none%22 stroke=%22%23ffc83d%22 stroke-width=%224%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M0-52V34%22/%3E%3Cpath d=%22M-14-40a14 14 0 0 0 28 0M-28-40a28 28 0 0 0 56 0M-42-40a42 42 0 0 0 84 0M-56-40a56 56 0 0 0 112 0%22/%3E%3Cpath d=%22M-22 40h44M-12 34h24%22/%3E%3Cg stroke=%22none%22 fill=%22%23fff4e2%22%3E%3Crect x=%22-58%22 y=%22-52%22 width=%224%22 height=%2212%22/%3E%3Crect x=%22-44%22 y=%22-52%22 width=%224%22 height=%2212%22/%3E%3Crect x=%22-30%22 y=%22-52%22 width=%224%22 height=%2212%22/%3E%3Crect x=%22-16%22 y=%22-52%22 width=%224%22 height=%2212%22/%3E%3Crect x=%22-2%22 y=%22-64%22 width=%224%22 height=%2212%22/%3E%3Crect x=%2212%22 y=%22-52%22 width=%224%22 height=%2212%22/%3E%3Crect x=%2226%22 y=%22-52%22 width=%224%22 height=%2212%22/%3E%3Crect x=%2240%22 y=%22-52%22 width=%224%22 height=%2212%22/%3E%3Crect x=%2254%22 y=%22-52%22 width=%224%22 height=%2212%22/%3E%3C/g%3E%3Cg stroke=%22none%22%3E%3Cuse href=%22%23fl%22 x=%22-56%22 y=%22-53%22/%3E%3Cuse href=%22%23fl%22 x=%22-42%22 y=%22-53%22/%3E%3Cuse href=%22%23fl%22 x=%22-28%22 y=%22-53%22/%3E%3Cuse href=%22%23fl%22 x=%22-14%22 y=%22-53%22/%3E%3Cuse href=%22%23fl%22 x=%220%22 y=%22-65%22/%3E%3Cuse href=%22%23fl%22 x=%2214%22 y=%22-53%22/%3E%3Cuse href=%22%23fl%22 x=%2228%22 y=%22-53%22/%3E%3Cuse href=%22%23fl%22 x=%2242%22 y=%22-53%22/%3E%3Cuse href=%22%23fl%22 x=%2256%22 y=%22-53%22/%3E%3C/g%3E%3C/g%3E%3Cuse href=%22%23st%22 x=%22170%22 y=%2240%22/%3E%3Cuse href=%22%23st%22 x=%22330%22 y=%22190%22/%3E%3Cuse href=%22%23st%22 x=%2224%22 y=%22170%22/%3E%3Cuse href=%22%23st%22 x=%22120%22 y=%22330%22/%3E%3Cuse href=%22%23st%22 x=%22200%22 y=%22140%22 transform=%22scale%281%29%22/%3E%3C/g%3E%3C/svg%3E"}, "purim": {"name": "פורים", "bg": "#26143f", "bg2": "#3b2266", "tile": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22360%22 height=%22360%22 viewBox=%220 0 360 360%22%3E%3Cdefs%3E%3Cg id=%22mask%22%3E%3Cpath d=%22M-44-10c10-12 30-12 44-4 14-8 34-8 44 4 4 14-2 30-16 32-12 2-20-6-28-12-8 6-16 14-28 12-14-2-20-18-16-32z%22 fill=%22%23e0408a%22/%3E%3Cellipse cx=%22-20%22 cy=%220%22 rx=%229%22 ry=%226%22 fill=%22%232b1748%22/%3E%3Cellipse cx=%2220%22 cy=%220%22 rx=%229%22 ry=%226%22 fill=%22%232b1748%22/%3E%3Cpath d=%22M-44-10l-14-12M44-10l14-12%22 stroke=%22%23ffc83d%22 stroke-width=%224%22 stroke-linecap=%22round%22/%3E%3C/g%3E%3Cg id=%22gr%22%3E%3Crect x=%22-4%22 y=%226%22 width=%228%22 height=%2234%22 rx=%223%22 fill=%22%23c9a26b%22/%3E%3Crect x=%22-20%22 y=%22-22%22 width=%2240%22 height=%2230%22 rx=%226%22 fill=%22%231fa3d9%22/%3E%3Crect x=%22-20%22 y=%22-12%22 width=%2240%22 height=%228%22 fill=%22%23ffc83d%22/%3E%3Cpath d=%22M20-18l16-10%22 stroke=%22%23c9a26b%22 stroke-width=%225%22 stroke-linecap=%22round%22/%3E%3C/g%3E%3Cg id=%22ham%22%3E%3Cpath d=%22M0-26L24 16H-24Z%22 fill=%22%23d9a05b%22 stroke=%22%23b77c38%22 stroke-width=%225%22 stroke-linejoin=%22round%22/%3E%3Ccircle cy=%224%22 r=%228%22 fill=%22%236b2b5a%22/%3E%3C/g%3E%3Ccircle id=%22cf%22 r=%224%22/%3E%3C/defs%3E%3Cg opacity=%22.24%22%3E%3Cuse href=%22%23mask%22 transform=%22translate%2884 78%29 rotate%28-10%29%22/%3E%3Cuse href=%22%23gr%22 transform=%22translate%28266 96%29 rotate%2816%29%22/%3E%3Cuse href=%22%23ham%22 transform=%22translate%28186 232%29%22/%3E%3Cuse href=%22%23ham%22 transform=%22translate%28300 300%29 rotate%2820%29 scale%28.7%29%22/%3E%3Cuse href=%22%23gr%22 transform=%22translate%2862 270%29 rotate%28-18%29 scale%28.8%29%22/%3E%3Cuse href=%22%23cf%22 x=%22170%22 y=%2240%22 fill=%22%23ffc83d%22/%3E%3Cuse href=%22%23cf%22 x=%22330%22 y=%22190%22 fill=%22%231fa3d9%22/%3E%3Cuse href=%22%23cf%22 x=%2224%22 y=%22170%22 fill=%22%235ea51b%22/%3E%3Cuse href=%22%23cf%22 x=%22120%22 y=%22330%22 fill=%22%23ffc83d%22/%3E%3Cuse href=%22%23cf%22 x=%22214%22 y=%22140%22 fill=%22%23e0408a%22/%3E%3Cuse href=%22%23cf%22 x=%22250%22 y=%2230%22 fill=%22%235ea51b%22/%3E%3C/g%3E%3C/svg%3E"}, "shabbat": {"name": "שבת", "bg": "#14233d", "bg2": "#22385e", "tile": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22360%22 height=%22360%22 viewBox=%220 0 360 360%22%3E%3Cdefs%3E%3Cg id=%22cn%22%3E%3Crect x=%22-6%22 y=%22-20%22 width=%2212%22 height=%2246%22 rx=%223%22 fill=%22%23f4efe2%22/%3E%3Cpath d=%22M0-40c7 9 7 14 0 18-7-4-7-9 0-18z%22 fill=%22%23ffc83d%22/%3E%3Crect x=%22-14%22 y=%2226%22 width=%2228%22 height=%227%22 rx=%223%22 fill=%22%23c9a26b%22/%3E%3C/g%3E%3Cg id=%22ch%22%3E%3Cellipse rx=%2246%22 ry=%2220%22 fill=%22%23d9a05b%22/%3E%3Cpath d=%22M-30-12c6 10 6 18 0 26M-10-18c6 12 6 24 0 36M10-18c6 12 6 24 0 36M30-12c6 10 6 18 0 26%22 fill=%22none%22 stroke=%22%23b77c38%22 stroke-width=%224%22/%3E%3C/g%3E%3Cg id=%22cup%22%3E%3Cpath d=%22M-18-24h36c0 22-8 32-18 32s-18-10-18-32z%22 fill=%22%23c9a26b%22/%3E%3Cpath d=%22M-16-18h32%22 stroke=%22%238b1d3a%22 stroke-width=%228%22/%3E%3Crect x=%22-3%22 y=%228%22 width=%226%22 height=%2216%22 fill=%22%23c9a26b%22/%3E%3Crect x=%22-14%22 y=%2224%22 width=%2228%22 height=%226%22 rx=%223%22 fill=%22%23c9a26b%22/%3E%3C/g%3E%3Cpath id=%22st%22 d=%22M0-9 2.6-2.6 9 0 2.6 2.6 0 9-2.6 2.6-9 0-2.6-2.6z%22 fill=%22%23ffe9a8%22/%3E%3C/defs%3E%3Cg opacity=%22.24%22%3E%3Cuse href=%22%23cn%22 transform=%22translate%2864 84%29%22/%3E%3Cuse href=%22%23cn%22 transform=%22translate%2892 84%29%22/%3E%3Cuse href=%22%23ch%22 transform=%22translate%28250 100%29 rotate%28-8%29%22/%3E%3Cuse href=%22%23cup%22 transform=%22translate%28180 236%29%22/%3E%3Cuse href=%22%23ch%22 transform=%22translate%28300 300%29 rotate%2812%29 scale%28.6%29%22/%3E%3Cuse href=%22%23cn%22 transform=%22translate%2852 280%29 scale%28.8%29%22/%3E%3Cuse href=%22%23st%22 x=%22170%22 y=%2240%22/%3E%3Cuse href=%22%23st%22 x=%22330%22 y=%22190%22/%3E%3Cuse href=%22%23st%22 x=%2224%22 y=%22190%22/%3E%3Cuse href=%22%23st%22 x=%22120%22 y=%22330%22/%3E%3Cuse href=%22%23st%22 x=%22214%22 y=%22150%22/%3E%3C/g%3E%3C/svg%3E"}, "pesach": {"name": "פסח", "bg": "#10302a", "bg2": "#1a4a3e", "tile": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22360%22 height=%22360%22 viewBox=%220 0 360 360%22%3E%3Cdefs%3E%3Cg id=%22mz%22%3E%3Crect x=%22-34%22 y=%22-30%22 width=%2268%22 height=%2260%22 rx=%226%22 fill=%22%23e8c98e%22/%3E%3Cg fill=%22%23b98a46%22%3E%3Ccircle cx=%22-20%22 cy=%22-16%22 r=%222.5%22/%3E%3Ccircle cx=%22-6%22 cy=%22-16%22 r=%222.5%22/%3E%3Ccircle cx=%228%22 cy=%22-16%22 r=%222.5%22/%3E%3Ccircle cx=%2222%22 cy=%22-16%22 r=%222.5%22/%3E%3Ccircle cx=%22-20%22 cy=%220%22 r=%222.5%22/%3E%3Ccircle cx=%22-6%22 cy=%220%22 r=%222.5%22/%3E%3Ccircle cx=%228%22 cy=%220%22 r=%222.5%22/%3E%3Ccircle cx=%2222%22 cy=%220%22 r=%222.5%22/%3E%3Ccircle cx=%22-20%22 cy=%2216%22 r=%222.5%22/%3E%3Ccircle cx=%22-6%22 cy=%2216%22 r=%222.5%22/%3E%3Ccircle cx=%228%22 cy=%2216%22 r=%222.5%22/%3E%3Ccircle cx=%2222%22 cy=%2216%22 r=%222.5%22/%3E%3C/g%3E%3C/g%3E%3Cg id=%22cup%22%3E%3Cpath d=%22M-18-24h36c0 22-8 32-18 32s-18-10-18-32z%22 fill=%22%23c9a26b%22/%3E%3Cpath d=%22M-16-18h32%22 stroke=%22%238b1d3a%22 stroke-width=%228%22/%3E%3Crect x=%22-3%22 y=%228%22 width=%226%22 height=%2216%22 fill=%22%23c9a26b%22/%3E%3Crect x=%22-14%22 y=%2224%22 width=%2228%22 height=%226%22 rx=%223%22 fill=%22%23c9a26b%22/%3E%3C/g%3E%3Cg id=%22pl%22%3E%3Ccircle r=%2236%22 fill=%22%23e9f0ec%22/%3E%3Ccircle r=%2236%22 fill=%22none%22 stroke=%22%231fa3d9%22 stroke-width=%224%22/%3E%3Ccircle cx=%220%22 cy=%22-20%22 r=%227%22 fill=%22%235ea51b%22/%3E%3Ccircle cx=%2218%22 cy=%22-8%22 r=%227%22 fill=%22%23d9a05b%22/%3E%3Ccircle cx=%2214%22 cy=%2214%22 r=%227%22 fill=%22%23c0392b%22/%3E%3Ccircle cx=%22-14%22 cy=%2214%22 r=%227%22 fill=%22%23f4efe2%22/%3E%3Ccircle cx=%22-18%22 cy=%22-8%22 r=%227%22 fill=%22%238bc34a%22/%3E%3C/g%3E%3Cpath id=%22st%22 d=%22M0-9 2.6-2.6 9 0 2.6 2.6 0 9-2.6 2.6-9 0-2.6-2.6z%22 fill=%22%23ffe9a8%22/%3E%3C/defs%3E%3Cg opacity=%22.22%22%3E%3Cuse href=%22%23mz%22 transform=%22translate%2880 84%29 rotate%28-8%29%22/%3E%3Cuse href=%22%23cup%22 transform=%22translate%28262 92%29 rotate%2810%29%22/%3E%3Cuse href=%22%23pl%22 transform=%22translate%28186 236%29%22/%3E%3Cuse href=%22%23mz%22 transform=%22translate%28300 300%29 rotate%2814%29 scale%28.6%29%22/%3E%3Cuse href=%22%23cup%22 transform=%22translate%2858 270%29 scale%28.8%29%22/%3E%3Cuse href=%22%23st%22 x=%22170%22 y=%2240%22/%3E%3Cuse href=%22%23st%22 x=%22330%22 y=%22190%22/%3E%3Cuse href=%22%23st%22 x=%2224%22 y=%22180%22/%3E%3Cuse href=%22%23st%22 x=%22120%22 y=%22330%22/%3E%3C/g%3E%3C/svg%3E"}};
+const MUSIC={beat:'קצבית',calm:'רגועה',fest:'חגיגית (כלייזמר)',none:'ללא מוזיקה'};
+function applyTheme(id){const t=THEMES[id]||THEMES.general,r=document.documentElement.style;
+  r.setProperty('--tile','url("'+t.tile+'")');r.setProperty('--bg',t.bg);r.setProperty('--bg2',t.bg2);
+  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t.bg}
+function qSong(music){return music==='calm'?'calm':music==='fest'?'fest':music==='none'?null:'q'}
+/* ---------------- editor ---------------- */
+let EI=-1;
+function openEdit(i){EI=i;const z=quizzes[i];$('#eTitle').value=z.title;
+  $('#eTheme').innerHTML=Object.entries(THEMES).map(([k,t])=>`<option value="${k}" ${k===(z.theme||'general')?'selected':''}>${t.name}</option>`).join('');
+  $('#eMusic').innerHTML=Object.entries(MUSIC).map(([k,t])=>`<option value="${k}" ${k===(z.music||'beat')?'selected':''}>${t}</option>`).join('');
+  applyTheme(z.theme);renderEdit();show('sEdit')}
+$('#eTheme').onchange=e=>{quizzes[EI].theme=e.target.value;save();applyTheme(e.target.value)};
+$('#eMusic').onchange=e=>{quizzes[EI].music=e.target.value;save();if(M.mode)previewMusic()};
+let prevT=null;
+function previewMusic(){clearTimeout(prevT);const song=qSong(quizzes[EI].music);
+  if(!song){mPlay(null);$('#eListen').textContent='▶ האזנה';note('בחרת חידון בלי מוזיקה. צלילי הטיימר והתשובות עדיין יישמעו.');return}
+  M.mode=null;mPlay(song);$('#eListen').textContent='■ עצירה';prevT=setTimeout(()=>{mPlay(null);$('#eListen').textContent='▶ האזנה'},8000)}
+$('#eListen').onclick=()=>{if(M.mode){clearTimeout(prevT);mPlay(null);$('#eListen').textContent='▶ האזנה'}else previewMusic()};
+function renderEdit(){
+  const z=quizzes[EI];
+  $('#eQs').innerHTML=z.questions.map((q,qi)=>{const a=[0,1,2,3].map(k=>q.a[k]??'');const yn=q.type==='yn';
+   return `<div class="qed" data-qi="${qi}"><div class="hd"><b>שאלה ${qi+1}</b>
+    <span class="seg" role="group" aria-label="סוג שאלה"><button data-x="t4" class="${yn?'':'on'}">4 תשובות</button><button data-x="tyn" class="${yn?'on':''}">כן / לא</button></span><span class="sp"></span>
+    <select data-f="time" style="width:auto">${[10,15,20,30,45,60,90].map(t=>`<option value="${t}" ${t==q.time?'selected':''}>${t} שניות</option>`).join('')}</select>
+    <button data-x="up" aria-label="הזזה למעלה">▲</button><button data-x="down" aria-label="הזזה למטה">▼</button><button data-x="del">מחיקה</button></div>
+    <textarea data-f="q" rows="2" placeholder="כתוב כאן את השאלה">${esc(q.q)}</textarea>
+    <div class="imgrow">${q.img?`<img src="${esc(q.img)}" alt=""><button data-x="noimg" style="min-height:44px">הסרת תמונה</button>`:''}
+     <label>תמונה (לא חובה): <input type="file" accept="image/*" data-f="img" style="width:auto;border:0;padding:0"></label></div>
+    ${yn?`<div class="ans yn">${['כן','לא'].map((t,k)=>`<label style="background:${COL[k]}"><input type="checkbox" data-f="c" data-k="${k}" ${q.c.includes(k)?'checked':''} aria-label="תשובה נכונה">${t}</label>`).join('')}</div>
+    <p style="margin:8px 0 0;color:#56607a;font-size:15px">סמן ✓ אם התשובה הנכונה היא "כן" או "לא".</p></div>`:`<div class="ans">${a.map((t,k)=>`<label style="background:${COL[k]}"><input type="checkbox" data-f="c" data-k="${k}" ${q.c.includes(k)?'checked':''} aria-label="תשובה נכונה">
+     <input type="text" data-f="a" data-k="${k}" value="${esc(t)}" placeholder="תשובה ${LET[k]}${k>1?' (לא חובה)':''}"></label>`).join('')}</div></div>`}`}).join('');
+}
+$('#eTitle').oninput=e=>{quizzes[EI].title=e.target.value;save()};
+$('#eQs').addEventListener('input',e=>{
+  const el=e.target,box=el.closest('.qed');if(!box||el.type==='file')return;const q=quizzes[EI].questions[+box.dataset.qi];
+  const f=el.dataset.f;
+  if(f==='q')q.q=el.value;
+  if(f==='a'){while(q.a.length<4)q.a.push('');q.a[+el.dataset.k]=el.value}
+  if(f==='time')q.time=+el.value;
+  if(f==='c'&&q.type==='yn'){q.c=[+el.dataset.k];save();renderEdit();return}
+  if(f==='c'){const k=+el.dataset.k;q.c=el.checked?[...new Set([...q.c,k])].sort():q.c.filter(x=>x!==k)}
+  save();
+});
+$('#eQs').addEventListener('change',e=>{
+  const el=e.target;
+  if(el.dataset.f!=='img'||!el.files[0])return;
+  const q=quizzes[EI].questions[+el.closest('.qed').dataset.qi];
+  shrinkImg(el.files[0]).then(d=>{q.img=d;save();renderEdit()});
+});
+$('#eQs').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-x]');if(!b)return;const qs=quizzes[EI].questions,i=+b.closest('.qed').dataset.qi;
+  if(b.dataset.x==='del'){if(qs.length>1)ask('למחוק את שאלה '+(i+1)+'?','מחיקה').then(ok=>{if(ok){qs.splice(i,1);save();renderEdit()}});return}
+  if(b.dataset.x==='up'&&i>0)[qs[i-1],qs[i]]=[qs[i],qs[i-1]];
+  if(b.dataset.x==='down'&&i<qs.length-1)[qs[i+1],qs[i]]=[qs[i],qs[i+1]];
+  if(b.dataset.x==='noimg')delete qs[i].img;
+  if(b.dataset.x==='tyn'&&qs[i].type!=='yn'){qs[i].prevA=qs[i].a;qs[i].type='yn';qs[i].a=['כן','לא'];qs[i].c=[0]}
+  if(b.dataset.x==='t4'&&qs[i].type==='yn'){delete qs[i].type;qs[i].a=qs[i].prevA||['','','',''];delete qs[i].prevA;qs[i].c=[0]}
+  save();renderEdit();
+});
+function shrinkImg(file){return new Promise(res=>{const im=new Image();im.onload=()=>{
+  const s=Math.min(1,800/Math.max(im.width,im.height)),c=document.createElement('canvas');
+  c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+  res(c.toDataURL('image/jpeg',.72))};im.src=URL.createObjectURL(file)})}
+$('#eAdd').onclick=()=>{quizzes[EI].questions.push({q:'',a:['','','',''],c:[0],time:20});save();renderEdit();
+  const all=document.querySelectorAll('.qed');all[all.length-1].scrollIntoView({behavior:'smooth'})};
+$('#eAddYn').onclick=()=>{quizzes[EI].questions.push({q:'',a:['כן','לא'],c:[0],time:20,type:'yn'});save();renderEdit();
+  const all=document.querySelectorAll('.qed');all[all.length-1].scrollIntoView({behavior:'smooth'})};
+$('#eBack').onclick=()=>{renderList();show('sList')};
+$('#ePlay').onclick=()=>startHost(quizzes[EI]);
+
+/* pack quiz for play: drop empty answers, remap correct indexes */
+function pack(z){
+  const qs=[];const bad=[];
+  z.questions.forEach((q,i)=>{const idx=[];const a=[];
+    (q.a||[]).forEach((t,k)=>{if(String(t).trim()){idx.push(k);a.push(String(t).trim())}});
+    const c=q.c.map(k=>idx.indexOf(k)).filter(k=>k>=0);
+    if(!q.q.trim()||a.length<2||!c.length)bad.push(i+1);else qs.push({q:q.q.trim(),a,c,time:q.time||20,img:q.img,col:idx})});
+  return{title:z.title,questions:qs,bad,theme:z.theme||'general',music:z.music||'beat'};
+}
+
+
+/* ================= MUSIC (original, generated with Web Audio) ================= */
+const M={ctx:null,master:null,mode:null,step:0,next:0,timer:null,noise:null,
+  muted:(()=>{try{return localStorage.getItem('hidonia.mute')==='1'}catch(e){return false}})()};
+function mInit(){
+  if(M.ctx)return true;
+  try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;M.ctx=new C()}catch(e){return false}
+  const comp=M.ctx.createDynamicsCompressor();comp.connect(M.ctx.destination);
+  M.master=M.ctx.createGain();M.master.gain.value=M.muted?0:.55;M.master.connect(comp);
+  const len=M.ctx.sampleRate*.3,buf=M.ctx.createBuffer(1,len,M.ctx.sampleRate),d=buf.getChannelData(0);
+  for(let i=0;i<len;i++)d[i]=Math.random()*2-1;M.noise=buf;return true;
+}
+document.addEventListener('pointerdown',()=>{if(mInit()&&M.ctx.state==='suspended')M.ctx.resume().catch(()=>{})},true);
+const hz=m=>440*2**((m-69)/12);
+function tone(m,t,dur,type,vol,dest){const o=M.ctx.createOscillator(),g=M.ctx.createGain();o.type=type;o.frequency.value=hz(m);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(g);g.connect(dest||M.master);o.start(t);o.stop(t+dur+.05)}
+function hat(t,vol){const n=M.ctx.createBufferSource(),f=M.ctx.createBiquadFilter(),g=M.ctx.createGain();n.buffer=M.noise;f.type='highpass';f.frequency.value=7000;
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+.05);n.connect(f);f.connect(g);g.connect(M.master);n.start(t);n.stop(t+.06)}
+function kick(t,vol){const o=M.ctx.createOscillator(),g=M.ctx.createGain();o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(45,t+.12);
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+.18);o.connect(g);g.connect(M.master);o.start(t);o.stop(t+.2)}
+const SONGS={
+  lobby:{bpm:104,chords:[[60,64,67],[57,60,64],[53,57,60],[55,59,62]],
+    play(st,t,s16){const c=this.chords[Math.floor(st/16)%4],i=st%16;
+      if(i%8===0)tone(c[0]-24,t,s16*7,'triangle',.22);
+      if(i%2===0)tone(c[(i/2)%3]+12,t,s16*1.8,'triangle',.07);
+      if(i===6||i===14)tone(c[2]+24,t,s16*1.5,'sine',.05);
+      if(i%4===2)hat(t,.03)}},
+  calm:{bpm:92,chords:[[60,64,67],[57,60,64],[53,57,60],[55,59,62]],
+    play(st,t,s16){const c=this.chords[Math.floor(st/16)%4],i=st%16;
+      if(i===0)tone(c[0]-24,t,s16*14,'sine',.2);
+      if(i%4===0)tone(c[(i/4)%3]+12,t,s16*3.5,'sine',.07);
+      if(i===10)tone(c[1]+24,t,s16*4,'triangle',.04)}},
+  fest:{bpm:150,chords:[[62,66,69],[60,63,67],[62,66,69],[55,58,62]],mel:[69,70,69,66,67,66,63,62,62,63,66,67,69,67,66,63],
+    play(st,t,s16){const c=this.chords[Math.floor(st/16)%4],i=st%16;
+      if(i%4===0)tone(c[0]-24,t,s16*1.8,'triangle',.24);
+      if(i%4===2)c.forEach(n=>tone(n,t,s16*1.2,'square',.025));
+      if(i%2===0)tone(this.mel[(st/2)%16]+12,t,s16*1.7,'triangle',.07);
+      if(i%8===4)hat(t,.05);if(i%4===0)kick(t,.35)}},
+  q:{bpm:136,chords:[[57,60,64],[53,57,60],[48,52,55],[55,59,62]],
+    play(st,t,s16){const c=this.chords[Math.floor(st/16)%4],i=st%16;
+      if(i%2===0)tone(c[0]-24+(i%4===2?12:0),t,s16*1.6,'square',.05);
+      tone(c[i%3]+12+(i>=8?12:0),t,s16*.9,'triangle',.06);
+      if(i%4===0)kick(t,.5);
+      hat(t,i%2?.02:.04)}}
+};
+function mTick(){
+  if(!M.ctx||!M.mode)return;const S=SONGS[M.mode],s16=60/S.bpm/4;
+  while(M.next<M.ctx.currentTime+.15){S.play(M.step,M.next,s16);M.step++;M.next+=s16}
+}
+function mPlay(mode){
+  if(mode&&typeof H!=='undefined'&&H&&H.quiz&&H.quiz.music==='none')mode=null;
+  if(M.mode===mode)return;M.mode=mode;clearInterval(M.timer);
+  if(!mode||!mInit())return;M.step=0;M.next=M.ctx.currentTime+.08;M.timer=setInterval(mTick,30);
+}
+function mSfx(kind){
+  if(!mInit())return;const t=M.ctx.currentTime+.02;
+  if(kind==='tick'){tone(96,t,.06,'square',.08);return}
+  if(kind==='reveal'){[72,76,79,84].forEach((m,i)=>tone(m,t+i*.07,.5,'triangle',.12));tone(48,t,.6,'sine',.25);return}
+  if(kind==='roll'){for(let i=0;i<14;i++)hat(t+i*.05,.02+i*.004);return}
+  if(kind==='fanfare'){const mel=[[67,0,.18],[72,.2,.18],[76,.4,.18],[79,.6,.5],[76,1.15,.18],[79,1.35,.9]];
+    mel.forEach(([m,d,l])=>{tone(m,t+d,l+.2,'square',.07);tone(m-12,t+d,l+.2,'triangle',.1)});
+    [[48,0],[55,.6],[48,1.35]].forEach(([m,d])=>tone(m,t+d,.8,'triangle',.25));kick(t,.5);kick(t+.6,.5);kick(t+1.35,.6)}
+}
+function mMute(v){M.muted=v;try{localStorage.setItem('hidonia.mute',v?'1':'0')}catch(e){}
+  if(M.master)M.master.gain.value=v?0:.55;const b=$('#mBtn');if(b){b.textContent=v?'🔇':'🔊';b.setAttribute('aria-label',v?'הפעלת מוזיקה':'השתקת מוזיקה')}}
+
+/* ================= HOST ================= */
+let H=null;
+const HS=$('#sHost');
+async function startHost(z){
+  const P=pack(z);
+  if(!P.questions.length){note('אין בחידון שאלות שלמות. לכל שאלה צריך טקסט, 2 תשובות לפחות ותשובה נכונה מסומנת.');return}
+  if(P.bad.length&&!(await ask('שאלות '+P.bad.join(', ')+' לא שלמות ויידלגו. להמשיך?','להמשיך')))return;
+  if(H)endHost();
+  H={quiz:P,players:new Map(),phase:'lobby',qi:-1,answers:new Map(),timer:null,code:'',botT:[]};applyTheme(P.theme);
+  show('sHost');HS.innerHTML='<div class="center" style="margin:auto;text-align:center"><h2>פותח חדר משחק…</h2></div>';
+  if(typeof Peer==='undefined')roomFail();else openRoom();
+}
+function openRoom(){
+  if(typeof Peer==='undefined'){roomFail();return}
+  H.offline=false;
+  H.code=String(Math.floor(10000+Math.random()*90000));
+  HS.innerHTML='<div style="margin:auto;text-align:center"><h2>פותח חדר משחק…</h2></div>';
+  let peer;
+  try{peer=new Peer(PREFIX+H.code)}catch(e){roomFail();return}
+  H.peer=peer;
+  const to=setTimeout(()=>{if(H&&H.peer===peer&&!peer.open){try{peer.destroy()}catch(e){}roomFail()}},10000);
+  peer.on('open',()=>{clearTimeout(to);renderHost()});
+  peer.on('error',err=>{
+    if(err.type==='unavailable-id'){peer.destroy();openRoom();return}
+    if(err.type==='network'||err.type==='server-error'||err.type==='socket-error'){
+      if(H.phase==='lobby'&&!H.players.size&&!peer.open){try{peer.destroy()}catch(e){}roomFail()}
+    }
+    console.warn(err);
+  });
+  peer.on('disconnected',()=>{try{peer.reconnect()}catch(e){}});
+  peer.on('connection',conn=>{
+    conn.on('data',m=>onHostMsg(conn,m));
+    conn.on('close',()=>{for(const p of H.players.values())if(p.conn===conn)p.conn=null;if(H.phase==='lobby')renderHost()});
+  });
+}
+function roomFail(){
+  if(!H)return;
+  const inPreview=location.protocol==='about:'||/claudeusercontent|claude\.ai/.test(location.href);
+  HS.innerHTML=`<div style="margin:auto;text-align:center;max-width:560px">
+    <h2>לא הצלחתי לפתוח חדר משחק</h2>
+    <p>${inPreview?'נראה שהחידון פתוח בתוך התצוגה המקדימה של Claude, ושם אין אפשרות להתחבר. צריך לפתוח אותו מהאתר שלך (GitHub Pages) או מהקובץ ששמרת במחשב.':'בדוק שיש חיבור לאינטרנט ונסה שוב. אם זה חוזר על עצמו, נסה דפדפן Chrome.'}</p>
+    <div class="foot"><button class="ghost" id="rBack">חזרה</button><button class="ghost" id="retry">נסה שוב</button></div>
+    <div class="box" style="text-align:center;margin-top:24px"><h3 style="margin:0 0 6px">אפשר לשחק עכשיו במצב גיבוי</h3>
+     <p style="margin:0 0 12px">כולם רואים את השאלות על המסך הזה. אחרי כל שאלה אתה מסמן מי ענה נכון, והניקוד, הטבלה והפודיום ממשיכים לעבוד.</p>
+     <button class="pri" id="rOff" style="font-size:20px">משחק בלי טלפונים ▶</button></div></div>`;
+  $('#retry').onclick=openRoom;$('#rOff').onclick=offlineSetup;$('#rBack').onclick=()=>{endHost();renderList();show('sList')};
+}
+function offlineSetup(){
+  if(!H)return;
+  if(H.peer){bcast({t:'bye'});try{H.peer.destroy()}catch(e){}H.peer=null}
+  let saved=[];try{saved=JSON.parse(localStorage.getItem('hidonia.names')||'[]')}catch(e){}
+  H.offline=true;H.phase='lobby';H.qi=-1;
+  if(!H.players.size)saved.forEach(n=>H.players.set(n,{name:n,score:0,streak:0}));
+  renderOffline();
+}
+function renderOffline(){
+  mPlay('lobby');
+  const names=[...H.players.keys()];
+  HS.innerHTML=`<div class="hbar"><span class="logo">${esc(H.quiz.title)}</span><span class="sp"></span><span class="mut">מצב גיבוי – מסך אחד</span></div>
+   <div style="max-width:720px;width:100%;margin:24px auto 0">
+    <h2>מי משתתף?</h2>
+    <form class="row" id="oAdd"><input id="oName" maxlength="20" placeholder="שם משתתף" style="flex:1;font-size:20px"><button class="pri">הוספה</button></form>
+    ${botsHtml()}
+    <div class="names" style="margin:18px 0">${names.map(n=>`<span>${esc(n)} <button data-n="${esc(n)}" aria-label="הסרה" style="min-height:30px;padding:0 10px;margin-inline-start:6px;background:rgba(255,255,255,.2);color:#fff">×</button></span>`).join('')||'<p class="mut">עוד לא הוספת משתתפים.</p>'}</div>
+   </div>
+   <div class="foot" style="margin-top:auto"><button class="ghost" id="oBack">יציאה</button><button class="pri" id="oStart" ${names.length?'':'disabled'} style="font-size:22px;padding:14px 40px">התחלה ▶</button></div>`;
+  $('#oAdd').onsubmit=e=>{e.preventDefault();const n=$('#oName').value.trim().slice(0,20);if(n&&!H.players.has(n))H.players.set(n,{name:n,score:0,streak:0});saveNames();renderOffline();$('#oName').focus()};
+  HS.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{H.players.delete(b.dataset.n);saveNames();renderOffline()});wireBots(renderOffline);
+  $('#oStart').onclick=()=>{for(const p of H.players.values()){p.score=0;p.streak=0}H.qi=-1;nextQ()};
+  $('#oBack').onclick=quitHost;
+  $('#oName').focus();
+}
+function saveNames(){try{localStorage.setItem('hidonia.names',JSON.stringify([...H.players.values()].filter(p=>!p.bot).map(p=>p.name)))}catch(e){}}
+function revealOffline(){
+  clearInterval(H.timer);clearBots();H.phase='reveal';mPlay(null);mSfx('reveal');
+  const q=H.quiz.questions[H.qi];
+  document.querySelectorAll('.grid4 > *').forEach((d,k)=>{d.classList.toggle('dim',!q.c.includes(k));d.querySelector('em').textContent=q.c.includes(k)?'✓':''});
+  const sel=new Map();
+  HS.querySelector('.qmid').outerHTML=`<div style="flex:1;text-align:center;margin:18px 0"><h2>מי ענה נכון? לחצו על השמות</h2>
+    <p class="mut" style="margin-top:-6px">לחיצה אחת: נכון (15 נקודות) · לחיצה שנייה: נכון ומהר ⚡ (20 נקודות) · לחיצה שלישית: ביטול</p>
+    <div class="names pick" style="justify-content:center">${[...H.players.values()].filter(p=>!p.bot).map(p=>p.name).map(n=>`<button data-n="${esc(n)}">${esc(n)}</button>`).join('')}</div></div>`;
+  HS.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>{const n=b.dataset.n,v=((sel.get(n)||0)+1)%3;
+    if(v)sel.set(n,v);else sel.delete(n);b.classList.toggle('on',v===1);b.classList.toggle('fast',v===2);b.textContent=n+(v===2?' ⚡':'')});
+  const last=H.qi+1>=H.quiz.questions.length;
+  $('#hSkip').textContent=last?'שמירה ולתוצאות 🏆':'שמירת ניקוד והמשך ▶';$('#hSkip').className='pri';
+  $('#hSkip').onclick=()=>{snapRanks();for(const p of H.players.values()){
+    if(p.bot){const a=H.answers.get(p.name);const ok=!!a&&q.c.includes(a.c);const v2=ok?(a.ms<=q.time*500?2:1):0;if(v2){p.streak++;p.gained=15+(v2===2?5:0);p.fast=v2===2;p.score+=p.gained}else p.streak=0;continue}
+    const v=sel.get(p.name)||0;
+    if(v){p.streak++;p.gained=15+(v===2?5:0);p.fast=v===2;p.score+=p.gained}else p.streak=0}last?finish():showBoard()};
+}
+const BOTS={easy:{name:'דובי הישנוני',lvl:'קל',acc:.45,t:[.5,.9]},med:{name:'רובי',lvl:'בינוני',acc:.65,t:[.3,.7]},hard:{name:'פרופסור צ׳יפ',lvl:'קשה',acc:.85,t:[.15,.5]}};
+function addBot(level){const L=BOTS[level]||BOTS.med;let n=1,name;
+  do{name='🤖 '+L.name+(n>1?' '+n:'');n++}while(H.players.has(name));
+  H.players.set(name,{name,bot:level,score:0,streak:0})}
+function botsHtml(){return `<div class="botbar"><span>שחקני מחשב:</span>${Object.entries(BOTS).map(([k,b])=>`<button type="button" class="ghost" data-bot="${k}">+ ${b.lvl}</button>`).join('')}</div>`}
+function wireBots(rerender){HS.querySelectorAll('[data-bot]').forEach(b=>b.onclick=()=>{
+  if([...H.players.values()].filter(p=>p.bot).length>=8){note('אפשר להוסיף עד 8 שחקני מחשב.');return}addBot(b.dataset.bot);rerender()})}
+function scheduleBots(q){clearBots();const qi=H.qi;
+  for(const p of H.players.values()){if(!p.bot)continue;const L=BOTS[p.bot];
+    const ms=Math.round(q.time*1000*(L.t[0]+Math.random()*(L.t[1]-L.t[0])));
+    const wrong=q.a.map((_,k)=>k).filter(k=>!q.c.includes(k));
+    const c=(Math.random()<L.acc||!wrong.length)?q.c[0]:wrong[Math.floor(Math.random()*wrong.length)];
+    H.botT.push(setTimeout(()=>{if(H&&H.phase==='q'&&H.qi===qi&&!H.answers.has(p.name)){H.answers.set(p.name,{c,ms});updCount();checkAll()}},ms))}}
+function clearBots(){if(H&&H.botT){H.botT.forEach(clearTimeout);H.botT=[]}}
+function expectedCount(){let n=0;for(const p of H.players.values())if(p.bot||p.local||(p.conn&&p.conn.open))n++;return n}
+function checkAll(){if(H.offline&&!H.solo)return;if(H.answers.size>=expectedCount())setTimeout(()=>{if(H&&H.phase==='q')reveal()},600)}
+/* ---- solo: me against the computer ---- */
+async function startSolo(z){
+  const P=pack(z);
+  if(!P.questions.length){note('אין בחידון שאלות שלמות. לכל שאלה צריך טקסט, 2 תשובות לפחות ותשובה נכונה מסומנת.');return}
+  if(P.bad.length&&!(await ask('שאלות '+P.bad.join(', ')+' לא שלמות ויידלגו. להמשיך?','להמשיך')))return;
+  if(H)endHost();
+  H={quiz:P,players:new Map(),phase:'lobby',qi:-1,answers:new Map(),timer:null,code:'',botT:[],offline:true,solo:true,soloLvl:'med',soloN:2};
+  applyTheme(P.theme);show('sHost');soloSetup();
+}
+function soloSetup(){
+  mPlay('lobby');H.phase='lobby';H.qi=-1;
+  let last='';try{last=localStorage.getItem('hidonia.name')||''}catch(e){}
+  HS.innerHTML=`<div class="hbar"><span class="logo">${esc(H.quiz.title)}</span><span class="sp"></span><span class="mut">לבד נגד המחשב</span></div>
+   <form id="sf" class="solo">
+    <h2>שחק נגד המחשב</h2>
+    <label>השם שלך<input id="sName" maxlength="20" value="${esc(H.me||last)}" placeholder="השם שלך"></label>
+    <div><div class="lbl">רמת קושי</div><div class="seg2">${Object.entries(BOTS).map(([k,b])=>`<button type="button" data-l="${k}" class="${H.soloLvl===k?'on':''}">${b.lvl}<small>${b.name}</small></button>`).join('')}</div></div>
+    <div><div class="lbl">כמה יריבים</div><div class="seg2">${[1,2,3].map(n=>`<button type="button" data-n="${n}" class="${H.soloN===n?'on':''}">${n}</button>`).join('')}</div></div>
+    <p id="sMsg" style="color:#ffb3b3;min-height:1.3em;margin:0"></p>
+    <div class="foot"><button type="button" class="ghost" id="sBack">יציאה</button><button class="pri" style="font-size:22px;padding:14px 40px">יאללה! ▶</button></div>
+   </form>`;
+  HS.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{H.soloLvl=b.dataset.l;H.me=$('#sName').value;soloSetup()});
+  HS.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{H.soloN=+b.dataset.n;H.me=$('#sName').value;soloSetup()});
+  $('#sBack').onclick=()=>{endHost();renderList();show('sList')};
+  $('#sf').onsubmit=e=>{e.preventDefault();const n=$('#sName').value.trim().slice(0,20);
+    if(!n){$('#sMsg').textContent='צריך להקליד שם';return}
+    try{localStorage.setItem('hidonia.name',n)}catch(e){}
+    H.me=n;H.players=new Map([[n,{name:n,local:true,score:0,streak:0}]]);
+    for(let i=0;i<H.soloN;i++)addBot(H.soloLvl);
+    nextQ()};
+}
+function soloAnswer(k){
+  if(!H||!H.solo||H.phase!=='q'||H.answers.has(H.me))return;
+  H.answers.set(H.me,{c:k,ms:Date.now()-H.qStart});
+  HS.querySelectorAll('.grid4 > *').forEach((d,i)=>{d.disabled=true;if(i===k)d.classList.add('mine')});
+  checkAll();
+}
+function send(p,m){try{if(p.conn&&p.conn.open)p.conn.send(m)}catch(e){}}
+function bcast(m){for(const p of H.players.values())send(p,m)}
+function onHostMsg(conn,m){
+  if(!H||!m||typeof m!=='object')return;
+  if(m.t==='join'){
+    let name=String(m.name||'').trim().slice(0,20);
+    if(!name){conn.send({t:'err',m:'צריך שם'});return}
+    let p=H.players.get(name);
+    if(p&&p.conn&&p.conn.open&&p.conn!==conn&&p.token!==m.token){conn.send({t:'err',m:'השם "'+name+'" כבר תפוס. בחר שם אחר.'});return}
+    if(!p){p={name,score:0,streak:0,token:m.token};H.players.set(name,p)}
+    p.conn=conn;p.token=m.token;conn.pname=name;
+    send(p,{t:'welcome',name,score:p.score,theme:H.quiz.theme});
+    syncPlayer(p);
+    if(H.phase==='lobby')renderHost();
+    return;
+  }
+  const p=H.players.get(conn.pname);if(!p)return;
+  if(m.t==='ans'&&H.phase==='q'&&m.i===H.qi&&!H.answers.has(p.name)){
+    const c=+m.c,q=H.quiz.questions[H.qi];if(!(c>=0&&c<q.a.length))return;
+    H.answers.set(p.name,{c,ms:Date.now()-H.qStart});send(p,{t:'locked'});
+    updCount();
+    checkAll();
+  }
+}
+function connectedCount(){let n=0;for(const p of H.players.values())if(p.conn&&p.conn.open)n++;return n}
+function syncPlayer(p){
+  if(H.phase==='lobby')send(p,{t:'lobby'});
+  else if(H.phase==='q'&&!H.answers.has(p.name))send(p,qMsg());
+  else if(H.phase==='q')send(p,{t:'locked'});
+  else if(H.phase==='final')send(p,finalMsg(p));
+  else send(p,{t:'wait',score:p.score});
+}
+function qMsg(){const q=H.quiz.questions[H.qi];const left=Math.max(1,q.time-Math.floor((Date.now()-H.qStart)/1000));
+  return{t:'q',i:H.qi,total:H.quiz.questions.length,q:q.q,a:q.a,col:q.col,left}}
+function snapRanks(){ranked().forEach((p,i)=>{p.prevRank=i+1;p.gained=0;p.fast=false})}
+function ranked(){return[...H.players.values()].sort((a,b)=>b.score-a.score)}
+function finalMsg(p){const r=ranked();return{t:'final',rank:r.indexOf(p)+1,n:r.length,score:p.score}}
+
+function renderHost(){
+  if(!H)return;
+  mPlay('lobby');
+  if(H.solo){soloSetup();return}
+  if(H.offline){renderOffline();return}
+  if(H.phase==='lobby'){
+    const url=location.origin+location.pathname+'?join='+H.code;
+    const local=location.protocol==='file:';
+    const names=[...H.players.values()].filter(p=>p.bot||(p.conn&&p.conn.open));
+    HS.innerHTML=`<div class="hbar"><span class="logo">${esc(H.quiz.title)}</span><span class="sp"></span>
+      <div class="code"><small>קוד המשחק</small><b>${H.code}</b></div></div>
+     <div class="lobby"><div><div class="qrbox" id="qr"></div>
+       <p class="link">${local?'':esc(url)}</p>
+       ${local?'<p class="mut" style="max-width:300px">הקובץ פתוח מהמחשב. המשתתפים נכנסים לכתובת האתר שבו העלית את החידון ומקלידים את הקוד.</p>':'<p class="mut" style="max-width:300px">סרקו את הברקוד, או היכנסו לאתר והקלידו את הקוד.</p>'}</div>
+      <div><h2>${names.length?names.length+' משתתפים מחוברים':'ממתינים למשתתפים…'}</h2>
+       <div class="names">${names.map(p=>p.bot?`<span>${esc(p.name)} <button data-rm="${esc(p.name)}" aria-label="הסרה" style="min-height:30px;padding:0 10px;background:rgba(255,255,255,.2);color:#fff">×</button></span>`:`<span>${esc(p.name)}</span>`).join('')}</div>${botsHtml()}</div></div>
+     <div class="foot"><button class="ghost" id="hQuit">יציאה</button><button class="ghost" id="hOff">משחק בלי טלפונים</button><button class="pri" id="hStart" ${names.length?'':'disabled'} style="font-size:22px;padding:14px 40px">התחלה ▶</button></div>`;
+    if(!local&&typeof QRCode!=='undefined')new QRCode($('#qr'),{text:url,width:200,height:200,correctLevel:QRCode.CorrectLevel.M});
+    else $('#qr').classList.add('hide');
+    $('#hStart').onclick=()=>nextQ();
+    $('#hQuit').onclick=quitHost;$('#hOff').onclick=offlineSetup;wireBots(renderHost);
+    HS.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{H.players.delete(b.dataset.rm);renderHost()});
+  }
+}
+async function quitHost(){if(!(await ask('לסיים את המשחק?','סיום')))return;endHost();renderList();show('sList')}
+function endHost(){mPlay(null);if(!H)return;clearInterval(H.timer);clearBots();bcast({t:'bye'});try{H.peer.destroy()}catch(e){}H=null}
+
+function nextQ(){
+  H.qi++;
+  if(H.qi>=H.quiz.questions.length){finish();return}
+  H.phase='q';H.answers=new Map();
+  const q=H.quiz.questions[H.qi];H.qStart=Date.now()+0;
+  HS.innerHTML=`<div class="hbar"><span class="mut">שאלה ${H.qi+1} מתוך ${H.quiz.questions.length}</span><span class="sp"></span>
+     ${H.offline?'':`<span class="mut">קוד: <b style="color:#fff">${H.code}</b></span>`}<button class="ghost" id="hSkip">${H.offline&&!H.solo?'הצגת התשובה ⏭':'לסיים את הזמן ⏭'}</button></div>
+   <div class="qtext" style="margin-top:12px">${esc(q.q)}</div>
+   <div class="qmid"><div class="timer" id="tm"><span>${q.time}</span></div>${q.img?`<img src="${esc(q.img)}" alt="">`:'<div></div>'}
+     ${H.offline&&!H.solo?'<div></div>':'<div class="cnt"><b id="ac">0</b>ענו</div>'}</div>
+   <div class="grid4">${q.a.map((t,k)=>H.solo?`<button type="button" data-k="${k}" style="background:${COL[q.col[k]]}"><i>${LET[q.col[k]]}</i><span>${esc(t)}</span><em></em></button>`:`<div style="background:${COL[q.col[k]]}"><i>${LET[q.col[k]]}</i><span>${esc(t)}</span><em></em></div>`).join('')}</div>`;
+  if(H.solo)HS.querySelectorAll('.grid4 [data-k]').forEach(b=>b.onclick=()=>soloAnswer(+b.dataset.k));
+  $('#hSkip').onclick=reveal;
+  bcast(qMsg());mPlay(qSong(H.quiz.music));let lastSec=q.time;scheduleBots(q);
+  clearInterval(H.timer);
+  H.timer=setInterval(()=>{
+    const left=q.time-(Date.now()-H.qStart)/1000;const t=$('#tm');if(!t)return;
+    const sec=Math.max(0,Math.ceil(left));t.style.setProperty('--p',Math.max(0,left/q.time*100)+'%');t.firstElementChild.textContent=sec;
+    if(sec!==lastSec){lastSec=sec;if(sec>0&&sec<=5)mSfx('tick')}
+    if(left<=0)reveal();
+  },200);
+}
+function updCount(){const a=$('#ac');if(a)a.textContent=H.answers.size}
+function reveal(){
+  if(!H||H.phase!=='q')return;
+  if(H.offline&&!H.solo){revealOffline();return}
+  clearInterval(H.timer);clearBots();H.phase='reveal';mPlay(null);mSfx('reveal');
+  const q=H.quiz.questions[H.qi],counts=q.a.map(()=>0);
+  snapRanks();
+  for(const p of H.players.values()){
+    const ans=H.answers.get(p.name);let gained=0,ok=false;
+    if(ans){counts[ans.c]++;ok=q.c.includes(ans.c)}
+    const fast=ok&&ans.ms<=q.time*500;
+    if(ok){p.streak++;gained=15+(fast?5:0)}else p.streak=0;
+    p.score+=gained;p.gained=gained;p.fast=fast;p.last={ok,gained,answered:!!ans,fast};
+  }
+  const r=ranked();
+  for(const p of H.players.values())send(p,{t:'res',fast:p.last.fast,ok:p.last.ok,answered:p.last.answered,gained:p.last.gained,score:p.score,rank:r.indexOf(p)+1,streak:p.streak});
+  const g=document.querySelectorAll('.grid4 > *');
+  g.forEach((d,k)=>{d.classList.toggle('dim',!q.c.includes(k));d.querySelector('em').textContent=counts[k]+(q.c.includes(k)?' ✓':'')});
+  const t=$('#tm');if(t){t.style.setProperty('--p','0%');t.firstElementChild.textContent='✓'}
+  if(H.solo){const me=H.players.get(H.me),c=$('.cnt');if(c)c.style.fontSize='24px';if(me&&c)c.innerHTML=me.last.ok?`<b>🎉</b>נכון! <bdi dir="ltr">+${me.last.gained}</bdi>${me.last.fast?' ⚡':''}`:`<b>${me.last.answered?'😬':'⌛'}</b>${me.last.answered?'לא נכון':'הזמן נגמר'}`}
+  $('#hSkip').textContent=H.qi+1<H.quiz.questions.length?'טבלת המובילים ▶':'לתוצאות הסופיות 🏆';
+  $('#hSkip').onclick=H.qi+1<H.quiz.questions.length?showBoard:finish;
+}
+function showBoard(){
+  H.phase='board';const r=ranked();mSfx('roll');setTimeout(()=>{if(H&&H.phase==='board')mPlay('lobby')},1000);
+  HS.innerHTML=`<div class="hbar"><span class="mut">אחרי שאלה ${H.qi+1} מתוך ${H.quiz.questions.length}</span><span class="sp"></span><button class="pri" id="hNext">השאלה הבאה ▶</button></div>
+   <h2 style="text-align:center;margin-top:20px">טבלת המובילים</h2>
+   <div class="board" id="bd">${r.map((p,i)=>{
+     return `<div data-pr="${p.prevRank||i+1}" data-sc="${p.score}" style="animation:none"><span>${i+1}</span><span>${esc(p.name)}${p.streak>=3?' 🔥':''}</span>
+      <small style="margin-inline-start:auto;color:${p.gained?'#1f8a3a':'#8a93a8'}"><bdi dir="ltr">${p.gained?'+'+p.gained+(p.fast?' ⚡':''):'+0'}</bdi></small><b style="margin-inline-start:16px">${p.score-(p.gained||0)}</b></div>`}).join('')}</div>
+   <p class="mut" style="text-align:center">תשובה נכונה: 15 נקודות · תשובה נכונה ומהירה (בחצי הראשון של הזמן): 20 נקודות</p>`;
+  $('#hNext').onclick=nextQ;
+  /* rows start in the old order, then slide to the new one */
+  const rows=[...document.querySelectorAll('#bd>div')];
+  const step=rows.length>1?rows[1].offsetTop-rows[0].offsetTop:60;
+  rows.forEach((d,i)=>{d.style.transform=`translateY(${(d.dataset.pr-1-i)*step}px)`;d.style.position='relative';d.style.zIndex=rows.length-i;
+    d.querySelector('span').textContent=d.dataset.pr});
+  setTimeout(()=>{rows.forEach((d,i)=>{d.style.transition='transform .9s cubic-bezier(.3,.9,.3,1)';d.style.transform='none';
+    d.querySelector('b').textContent=d.dataset.sc;d.querySelector('span').textContent=i+1})},900);
+}
+function finish(){
+  clearInterval(H.timer);H.phase='final';const r=ranked();mPlay(null);mSfx('fanfare');setTimeout(()=>{if(H&&H.phase==='final')mPlay('lobby')},3500);
+  for(const p of H.players.values())send(p,finalMsg(p));
+  const top=[r[1],r[0],r[2]],h=[150,210,110],medal=['🥈','🥇','🥉'],bg=['#cfd8e6','var(--gold)','#e0a36b'];
+  HS.innerHTML=`<h1 style="text-align:center;margin-top:10px">🏆 ${esc(H.quiz.title)}</h1>
+   <div class="podium">${top.map((p,i)=>p?`<div><div class="nm">${esc(p.name)}</div><div class="mut">${p.score}</div>
+     <div class="blk" style="height:${h[i]}px;background:${bg[i]};animation-delay:${[.5,1,0][i]}s">${medal[i]}</div></div>`:'').join('')}</div>
+   <div class="board">${r.slice(3).map((p,i)=>`<div><span>${i+4}</span><span>${esc(p.name)}</span><b>${p.score}</b></div>`).join('')}</div>
+   <div class="foot"><button class="ghost" id="fAgain">${H.solo?'עוד סיבוב':'משחק חוזר עם אותם משתתפים'}</button><button class="pri" id="fDone">סיום</button></div>`;
+  $('#fDone').onclick=()=>{endHost();renderList();show('sList')};
+  $('#fAgain').onclick=()=>{for(const p of H.players.values()){p.score=0;p.streak=0}H.qi=-1;H.phase='lobby';bcast({t:'lobby'});renderHost()};
+}
+
+/* ================= PLAYER ================= */
+const PS=$('#sPlay');
+let PL={peer:null,conn:null,code:'',name:'',token:'',score:0,retry:0};
+try{PL.token=sessionStorage.getItem('hidonia.tok')||uid();sessionStorage.setItem('hidonia.tok',PL.token)}catch(e){PL.token=uid()}
+function pScreen(html){PS.innerHTML=html}
+function joinForm(code,msg){
+  show('sPlay');let last='';try{last=localStorage.getItem('hidonia.name')||''}catch(e){}
+  pScreen(`<div class="center"><span class="logo" dir="ltr"><b>Yalla Quiz</b></span><h2>הצטרפות למשחק</h2>
+   <form class="form" id="jf"><input id="jCode" inputmode="numeric" maxlength="5" placeholder="קוד משחק" value="${esc(code||'')}" autocomplete="off" aria-label="קוד משחק">
+   <input id="jName" maxlength="20" placeholder="השם שלך" value="${esc(last)}" aria-label="השם שלך">
+   <button class="pri" style="font-size:22px">יאללה, נכנסים!</button></form>
+   <p id="jMsg" style="color:#ffb3b3;min-height:1.5em">${esc(msg||'')}</p>
+   <button class="ghost" id="jBack">חזרה</button></div>`);
+  $('#jBack').onclick=()=>{try{if(location.search)history.replaceState(null,'',location.pathname)}catch(e){}show('sHome')};
+  $('#jf').onsubmit=e=>{e.preventDefault();
+    const c=$('#jCode').value.replace(/\D/g,''),n=$('#jName').value.trim();
+    if(c.length!==5){$('#jMsg').textContent='הקוד הוא 5 ספרות';return}
+    if(!n){$('#jMsg').textContent='צריך להקליד שם';return}
+    try{localStorage.setItem('hidonia.name',n)}catch(e){}
+    PL.code=c;PL.name=n;PL.retry=0;connectPlayer()};
+  (code?$('#jName'):$('#jCode')).focus();
+}
+function waitScreen(t,sub){pScreen(`<div class="center"><div class="big">${t}</div>${sub||''}</div>`)}
+function connectPlayer(){
+  if(typeof Peer==='undefined'){joinForm(PL.code,'אין חיבור לאינטרנט');return}
+  waitScreen('⏳','<h2>מתחבר…</h2>');
+  if(!PL.peer||PL.peer.destroyed){
+    PL.peer=new Peer();
+    PL.peer.on('open',dial);
+    PL.peer.on('error',err=>{
+      if(err.type==='peer-unavailable')joinForm(PL.code,'לא נמצא משחק עם הקוד הזה. בדוק את הקוד.');
+      else if(PL.joined)retryLater();else joinForm(PL.code,'בעיית חיבור. נסה שוב.');
+    });
+    PL.peer.on('disconnected',()=>{try{PL.peer.reconnect()}catch(e){}});
+  }else dial();
+}
+function dial(){
+  const conn=PL.peer.connect(PREFIX+PL.code,{reliable:true});PL.conn=conn;
+  conn.on('open',()=>conn.send({t:'join',name:PL.name,token:PL.token}));
+  conn.on('data',onPlayerMsg);
+  conn.on('close',()=>{if(PL.conn===conn&&!PL.ended)retryLater()});
+}
+function retryLater(){
+  if(PL.retry++>8){joinForm(PL.code,'החיבור למשחק נותק');return}
+  waitScreen('📶','<h2>החיבור נקטע, מתחבר מחדש…</h2>');
+  setTimeout(()=>{if(PL.peer&&!PL.peer.destroyed&&!PL.peer.disconnected)dial();else{PL.peer=null;connectPlayer()}},1500);
+}
+function head(){return`<div class="phead"><span>${esc(PL.name)}</span><span>${PL.score} נק׳</span></div>`}
+function onPlayerMsg(m){
+  if(!m||typeof m!=='object')return;
+  switch(m.t){
+  case'err':PL.conn&&PL.conn.close();PL.conn=null;joinForm(PL.code,m.m);break;
+  case'welcome':applyTheme(m.theme);PL.joined=true;PL.retry=0;PL.ended=false;PL.score=m.score||0;break;
+  case'lobby':PL.score=0;waitScreen('✅',`<h2>נכנסת, ${esc(PL.name)}!</h2><p class="mut">רואים את השם שלך על המסך? מחכים שהמנחה יתחיל.</p>`);break;
+  case'q':
+    pScreen(`${head()}<div class="tbar"><div style="animation-duration:${m.left}s"></div></div>
+     <div class="pq"><span class="mut" style="font-size:15px;display:block">שאלה ${m.i+1}/${m.total}</span>${esc(m.q)}</div>
+     <div class="pbtns" style="${m.a.length===3?'grid-template-columns:1fr':''}">${m.a.map((t,k)=>`<button data-k="${k}" style="background:${COL[m.col[k]]}"><i>${LET[m.col[k]]}</i><span>${esc(t)}</span></button>`).join('')}</div>`);
+    PS.querySelectorAll('.pbtns button').forEach(b=>b.onclick=()=>{
+      PS.querySelectorAll('.pbtns button').forEach(x=>x.disabled=true);
+      try{PL.conn.send({t:'ans',i:m.i,c:+b.dataset.k})}catch(e){}
+      b.style.outline='5px solid #fff'});
+    break;
+  case'locked':waitScreen('🤞','<h2>התשובה נקלטה!</h2><p class="mut">מחכים לשאר המשתתפים…</p>');break;
+  case'res':PL.score=m.score;
+    pScreen(`<div class="center ${m.ok?'res-ok':'res-no'}" style="margin:-16px;padding:16px;min-height:100vh">
+      <div class="big">${m.ok?'🎉':m.answered?'😬':'⌛'}</div>
+      <h2>${m.ok?'נכון!':m.answered?'לא נכון':'הזמן נגמר'}</h2>
+      ${m.ok?`<div class="score"><bdi dir="ltr">+${m.gained}</bdi>${m.fast?' ⚡ בונוס מהירות!':''}</div>`:''}${m.streak>=2?`<p>🔥 ${m.streak} תשובות נכונות ברצף</p>`:''}
+      <p>מקום ${m.rank} · ${m.score} נקודות</p></div>`);break;
+  case'wait':PL.score=m.score;waitScreen('👀','<h2>תסתכלו על המסך</h2>');break;
+  case'final':PL.score=m.score;
+    waitScreen(m.rank===1?'🥇':m.rank===2?'🥈':m.rank===3?'🥉':'🏁',`<h2>מקום ${m.rank} מתוך ${m.n}</h2><div class="score">${m.score} נקודות</div><p class="mut">${m.rank<=3?'כל הכבוד!':'היה כיף! בפעם הבאה הפודיום שלך.'}</p>`);break;
+  case'bye':PL.ended=true;waitScreen('👋','<h2>המשחק הסתיים</h2>');break;
+  }
+}
+
+/* ---------------- cloud: host accounts + quizzes in Firestore ----------------
+   The Firebase part is the <script type="module"> at the bottom; it exposes window.YQ.
+   If it fails to load (offline, blocked), the app keeps working with this browser's storage. */
+const GICON='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#ffc107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#ff3d00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4caf50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976d2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+function cloudData(z,i){return{title:String(z.title??'').slice(0,200),theme:z.theme||'general',music:z.music||'beat',
+  questions:JSON.parse(JSON.stringify(z.questions||[])),pos:i}}
+function cloudQueue(){cloudStatus('saving');clearTimeout(CL.timer);CL.timer=setTimeout(cloudFlush,700)}
+async function cloudFlush(){
+  if(CL.busy){CL.again=true;return}
+  const u=CL.user;if(!u)return;CL.busy=true;CL.again=false;let failed=null;
+  const seen=new Set();
+  for(let i=0;i<quizzes.length&&CL.user===u;i++){const z=quizzes[i];if(!z.id)z.id=uid();seen.add(z.id);
+    const data=cloudData(z,i),sig=JSON.stringify(data);if(CL.synced.get(z.id)===sig)continue;
+    try{await YQ.saveQuiz(u.uid,z.id,data,!CL.synced.has(z.id))}
+    catch(e){ /* maybe the doc was created/deleted on another device: retry the other way once */
+      try{await YQ.saveQuiz(u.uid,z.id,data,CL.synced.has(z.id))}catch(e2){failed=e2;console.error(e2);continue}}
+    if(CL.user===u)CL.synced.set(z.id,sig)}
+  for(const id of [...CL.synced.keys()]){if(CL.user!==u||seen.has(id))continue;
+    try{await YQ.deleteQuiz(u.uid,id);CL.synced.delete(id)}catch(e){failed=e;console.error(e)}}
+  CL.busy=false;
+  if(CL.user!==u)return;
+  if(CL.again)return cloudFlush();
+  cloudStatus(failed?'err':'ok',failed);
+}
+function cloudStatus(s,err){CL.state=s;const n=$('#cloudNote');if(!window.YQ){n.classList.add('hide');return}
+  n.classList.remove('hide');n.classList.toggle('err',s==='err');
+  if(!CL.user)n.textContent='החידונים נשמרים רק בדפדפן הזה. כדי לשמור אותם בענן ולהגיע אליהם מכל מחשב, מתחברים עם חשבון Google.';
+  else if(s==='load')n.textContent='☁ טוען את החידונים שלך…';
+  else if(s==='saving')n.textContent='☁ שומר…';
+  else if(s==='err')n.textContent=(err&&/size|too large|exceeds/i.test(String(err.message))?'חידון אחד גדול מדי לשמירה בענן – כנראה יש בו הרבה תמונות. נסו להסיר כמה תמונות.':'לא הצלחתי לשמור בענן. בדקו את החיבור לאינטרנט – ננסה שוב בשינוי הבא.');
+  else n.textContent='☁ כל החידונים שמורים בחשבון שלך.';
+  $('#eSaveNote').textContent=CL.user?'השינויים נשמרים אוטומטית בחשבון שלך.':'השינויים נשמרים אוטומטית בדפדפן הזה.'}
+function renderAuth(){const b=$('#authBox');if(!window.YQ){b.innerHTML='';return}
+  const u=CL.user;
+  if(!u)b.innerHTML=`<button class="ghost gbtn" id="aIn">${GICON}התחברות עם Google</button>`;
+  else{const name=(u.displayName||'').split(' ')[0]||'מחובר';
+    b.innerHTML=`<span class="user">${u.photoURL?`<img src="${esc(u.photoURL)}" alt="" referrerpolicy="no-referrer">`:''}<span>${esc(name)}</span><button class="ghost" id="aOut">התנתקות</button></span>`}
+  const i=$('#aIn'),o=$('#aOut');
+  if(i)i.onclick=()=>{try{sessionStorage.setItem('hidonia.afterLogin','sList')}catch(e){}YQ.signIn().catch(e=>{if(!/popup-closed|cancelled-popup/.test(e.code||''))note('ההתחברות לא הצליחה. נסו שוב.');console.error(e)})};
+  if(o)o.onclick=()=>ask('להתנתק מהחשבון? החידונים נשארים שמורים בענן.','התנתקות').then(ok=>{if(ok)YQ.signOut()});
+  cloudStatus(CL.state)}
+function rerenderQuizzes(){const cur=screens.find(s=>!$('#'+s).classList.contains('hide'));
+  if(cur==='sEdit'){renderList();show('sList')}else if(cur==='sList')renderList()}
+async function onCloudUser(u){
+  if((u&&u.uid)===(CL.user&&CL.user.uid))return;
+  clearTimeout(CL.timer);CL.user=u;CL.synced=new Map();
+  if(!u){quizzes=store.get('hidonia.quizzes',[]);renderAuth();rerenderQuizzes();return}
+  CL.state='load';renderAuth();
+  try{await YQ.ensureProfile(u.uid);
+    const docs=(await YQ.loadQuizzes(u.uid)).sort((a,b)=>(a.pos??0)-(b.pos??0));
+    if(CL.user!==u)return;
+    quizzes=docs.map(d=>({id:d.id,title:d.title,theme:d.theme,music:d.music,questions:d.questions}));
+    quizzes.forEach((z,i)=>CL.synced.set(z.id,JSON.stringify(cloudData(z,i))));
+    /* came back from the Google sign-in page: return to the quiz list the host was on */
+    let back=null;try{back=sessionStorage.getItem('hidonia.afterLogin');sessionStorage.removeItem('hidonia.afterLogin')}catch(e){}
+    if(back==='sList'&&!$('#sHome').classList.contains('hide')){renderList();show('sList')}
+    rerenderQuizzes();cloudStatus('ok');offerImport(u)}
+  catch(e){console.error(e);if(CL.user===u){quizzes=[];rerenderQuizzes();cloudStatus('err',e)}}
+}
+/* first sign-in on this device: offer to move the quizzes saved in this browser into the account */
+async function offerImport(u){const key='hidonia.imported.'+u.uid;const done=store.get(key,[]);
+  const cand=store.get('hidonia.quizzes',[]).filter(z=>z&&z.id&&!done.includes(z.id)&&!quizzes.some(q=>q.id===z.id));
+  if(!cand.length)return;
+  const p=ask(cand.length===1?'נמצא חידון אחד ששמור בדפדפן הזה. להעביר אותו לחשבון שלך?':`נמצאו ${cand.length} חידונים ששמורים בדפדפן הזה. להעביר אותם לחשבון שלך?`,'כן, להעביר');
+  $('#dlgOk').className='pri';const ok=await p;
+  if(CL.user!==u)return;
+  store.set(key,[...done,...cand.map(z=>z.id)]);
+  if(ok){quizzes.push(...JSON.parse(JSON.stringify(cand)));save();rerenderQuizzes()}}
+function cloudInit(){YQ.onUser(u=>onCloudUser(u));renderAuth()}
+if(window.YQ)cloudInit();else window.addEventListener('yq-ready',cloudInit,{once:true});
+
+/* ---------------- boot ---------------- */
+$('#mBtn').onclick=()=>mMute(!M.muted);mMute(M.muted);
+$('#goJoin').onclick=()=>joinForm('');
+$('#goNew').onclick=()=>{quizzes.push({id:uid(),title:'חידון חדש',questions:[{q:'',a:['','','',''],c:[0],time:20}]});save();openEdit(quizzes.length-1)};
+$('#goHost').onclick=()=>{renderList();show('sList')};
+if(location.protocol==='about:'||/claudeusercontent|claude\.ai/.test(location.href))$('#prevNote').classList.remove('hide');
+const jc=new URLSearchParams(location.search).get('join');
+if(jc)joinForm(jc.replace(/\D/g,'').slice(0,5));
+window.addEventListener('beforeunload',e=>{if(H&&H.phase!=='lobby'){e.preventDefault();e.returnValue=''}});
+}
+</script>
+<script type="module">
+/* Firebase: host sign-in (Google) + quizzes in Firestore. No Analytics – no tracking. */
+const V='13.5.0',G=`https://www.gstatic.com/firebasejs/${V}/`;
+const [{initializeApp},A,F]=await Promise.all([import(G+'firebase-app.js'),import(G+'firebase-auth.js'),import(G+'firebase-firestore.js')]);
+const host=location.hostname;
+const local=/^(localhost|127\.0\.0\.1)$/.test(host);
+/* Sign-in page is served from firebaseapp.com, whose redirect URI Firebase registers automatically.
+   TODO when yalla-quiz.co.il is connected: serve it from our own domain (better with Safari's cookie
+   rules) – set authDomain to the host and add https://<domain>/__/auth/handler to the OAuth client. */
+const app=initializeApp({
+  apiKey:'AIzaSyBO9HqPfGCWpZ8arwh5IkL5RhVH-1REL80',
+  authDomain:'yalla-quiz-b4d1e.firebaseapp.com',
+  projectId:'yalla-quiz-b4d1e',
+  storageBucket:'yalla-quiz-b4d1e.firebasestorage.app',
+  messagingSenderId:'624404345392',
+  appId:'1:624404345392:web:7dc130bffba7324167f3f5'});
+const auth=A.getAuth(app);auth.languageCode='he';
+const db=F.initializeFirestore(app,{ignoreUndefinedProperties:true});
+if(local){A.connectAuthEmulator(auth,'http://127.0.0.1:9099',{disableWarnings:true});F.connectFirestoreEmulator(db,'127.0.0.1',8080)}
+const qref=(uid,id)=>F.doc(db,'users',uid,'quizzes',id);
+window.YQ={
+  onUser:cb=>A.onAuthStateChanged(auth,cb),
+  async signIn(){const p=new A.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
+    try{await A.signInWithPopup(auth,p)}
+    catch(e){if(/popup-blocked|operation-not-supported/.test(e.code||''))return A.signInWithRedirect(auth,p);throw e}},
+  signOut:()=>A.signOut(auth),
+  async ensureProfile(uid){const r=F.doc(db,'users',uid);if(!(await F.getDoc(r)).exists())await F.setDoc(r,{plan:'free',createdAt:F.serverTimestamp()})},
+  async loadQuizzes(uid){return(await F.getDocs(F.collection(db,'users',uid,'quizzes'))).docs.map(d=>({id:d.id,...d.data()}))},
+  saveQuiz:(uid,id,data,isNew)=>F.setDoc(qref(uid,id),{...data,updatedAt:F.serverTimestamp(),...(isNew?{createdAt:F.serverTimestamp()}:{})},{merge:true}),
+  deleteQuiz:(uid,id)=>F.deleteDoc(qref(uid,id))
+};
+window.dispatchEvent(new Event('yq-ready'));
+</script>
+</body>
+</html>
